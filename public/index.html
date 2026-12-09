@@ -235,12 +235,6 @@
           <span class="hidden xl:inline text-xs bg-obsidian/50 px-1.5 py-0.5 rounded text-neonCyan">MP3â†’TAB</span>
         </button>
 
-        <!-- Import/Export button -->
-        <button onclick="toggleRightCabinet('importer')" class="px-2.5 py-1.5 rounded-lg bg-panelSurface hover:bg-slate-800 border border-neonCyan/40 text-neonCyan font-mono text-xs font-extrabold flex items-center gap-1 active:scale-95 transition" title="Import a RuviSong JSON reply from any AI model" aria-label="Import / Export">
-          <i class="fa-solid fa-file-import" aria-hidden="true"></i>
-          <span class="hidden sm:inline">Import / Export</span>
-        </button>
-
         <!-- XP pill (desktop only) -->
         <div class="hidden xl:flex items-center gap-1.5 bg-panelBg border border-panelBorder px-2 py-1 rounded-lg font-mono text-xs" aria-live="polite" aria-label="Progress and level">
           <i class="fa-solid fa-check-double text-neonEmerald" aria-hidden="true"></i>
@@ -261,6 +255,7 @@
           <i class="fa-solid fa-sliders text-neonMagenta" aria-hidden="true"></i>
           <i id="settingsDrawerChevron" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform" aria-hidden="true"></i>
         </button>
+    </div>
     </div>
 
     <!-- FLOATING POPOVER CABINET: AUDIO, VOICE & PACE SETTINGS -->
@@ -366,7 +361,7 @@
       >
         <i class="fa-solid fa-sliders text-base text-neonEmerald" aria-hidden="true"></i>
       </button>
-    </div>
+    </nav>
 
     <!-- =================================================================== -->
     <!-- SLIDE-OUT LEFT CABINET DRAWER (CLOCK / STRUM / 4-TRACK BAND MIXER)  -->
@@ -563,10 +558,7 @@
         <div class="shrink-0 bg-panelBg/95 border border-panelBorder rounded-xl px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-2 shadow-lg" role="toolbar" aria-label="Lab controls">
 
           <!-- 1. Song Library Button + Quick Song Selector Dropdown + Best Rank -->
-          <div class="flex items-center gap-2 min-w-[200px] sm:min-w-[260px] flex-1 max-w-md">
-            <button onclick="toggleSongLibrary()" id="labSongsBtn" class="px-2.5 py-1.5 rounded-lg bg-neonCyan/15 hover:bg-neonCyan/25 border border-neonCyan/50 text-neonCyan font-mono text-xs font-black uppercase flex items-center gap-1 shrink-0 active:scale-95 transition" title="Open the Song Library, search engine &amp; remover (B)">
-              <i class="fa-solid fa-magnifying-glass"></i> <span>Songs</span>
-            </button>
+          <div class="flex items-center gap-2 min-w-[200px] sm:min-w-[260px] flex-1 max-w-md"
             <select id="labSongSelect" onchange="selectLabSong(this.value)" class="w-full min-w-0 bg-obsidian text-white font-mono text-xs font-bold px-2 py-1.5 rounded-lg border border-panelBorder focus:border-neonCyan focus:outline-none"></select>
             <span id="labSongBestBadge" class="font-mono text-xs px-1.5 py-1 rounded bg-obsidian border border-panelBorder text-neonEmerald font-bold shrink-0">--</span>
           </div>
@@ -611,13 +603,27 @@
             </select>
           </div>
 
-          <!-- 5. Tempo Speed Scaling + 4-Track Band Quick-Mute Pills -->
-          <div class="flex items-center gap-2 shrink-0">
-            <div class="flex items-center gap-1.5 bg-obsidian border border-panelBorder rounded-lg px-2 py-1">
-              <span class="font-mono text-xs text-slate-400">SPD:</span>
-              <input id="labSpeedSlider" type="range" min="25" max="125" step="5" value="75" oninput="setLabSpeedPct(this.value)" class="w-16 sm:w-20 accent-neonMagenta cursor-pointer" />
-              <span id="labSpeedPctLabel" class="font-mono text-xs font-black text-white">75%</span>
-              <span id="labEffectiveBpmLabel" class="font-mono text-xs text-neonAmber font-bold hidden md:inline">(137)</span>
+          <!-- 5. Tempo Speed Scaling (mobile) + 4-Track Band Quick-Mute Pills -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+            <!-- Tempo module: -/+ stepper, slider, tappable % → exact BPM type-in -->
+            <div id="tempoModule" class="flex items-center gap-2 bg-obsidian border border-panelBorder rounded-xl px-2.5 py-1.5 w-full sm:w-auto">
+              <button type="button" onclick="adjustLabSpeedPct(-5)" title="Slow down (−5%)" aria-label="Decrease speed"
+                class="w-9 h-9 shrink-0 rounded-lg bg-panelBg border border-panelBorder text-neonCyan font-mono text-sm font-black flex items-center justify-center active:scale-95 transition">−</button>
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">Speed</span>
+                  <button type="button" id="labSpeedBpmBtn" onclick="toggleLabSpeedTypeIn()" title="Tap to type an exact BPM"
+                    class="font-mono text-xs font-black text-neonAmber hover:text-white transition">137 BPM</button>
+                </div>
+                <input id="labSpeedSlider" type="range" min="25" max="125" step="1" value="75" oninput="setLabSpeedPct(this.value)"
+                  class="w-full accent-neonMagenta cursor-pointer touch-none" aria-label="Practice speed" />
+              </div>
+              <button type="button" onclick="adjustLabSpeedPct(5)" title="Speed up (+5%)" aria-label="Increase speed"
+                class="w-9 h-9 shrink-0 rounded-lg bg-panelBg border border-panelBorder text-neonCyan font-mono text-sm font-black flex items-center justify-center active:scale-95 transition">+</button>
+              <input id="labSpeedBpmInput" type="number" inputmode="numeric" min="40" max="300" value="137"
+                onkeydown="handleLabSpeedBpmKey(event)" onchange="commitLabSpeedBpm(this.value)"
+                class="hidden w-16 bg-panelBg border border-neonAmber/60 rounded-lg px-2 py-1 text-center font-mono text-sm font-black text-neonAmber focus:outline-none focus:border-neonAmber"
+                aria-label="Exact BPM value" />
             </div>
 
             <!-- Quick 1-Click 4-Track Band Mute Pills -->
@@ -665,9 +671,6 @@
               <div class="flex items-center gap-1.5 shrink-0">
                 <button onclick="restoreStarterSongs()" id="songLibraryRestoreBtn" class="hidden px-2.5 py-1 rounded-lg bg-neonAmber/15 hover:bg-neonAmber/25 border border-neonAmber/50 text-neonAmber font-mono text-xs font-black uppercase items-center gap-1" title="Bring back every removed official starter chart">
                   <i class="fa-solid fa-rotate-left"></i> <span class="hidden sm:inline">Restore starters</span>
-                </button>
-                <button onclick="toggleRightCabinet('importer')" class="px-2.5 py-1 rounded-lg bg-panelSurface hover:bg-slate-800 border border-neonCyan/40 text-neonCyan font-mono text-xs font-black uppercase hidden sm:flex items-center gap-1" title="Import a RuviSong JSON pack">
-                  <i class="fa-solid fa-file-import"></i> Import
                 </button>
                 <button onclick="closeSongLibrary()" class="w-7 h-7 rounded-lg bg-panelSurface hover:bg-rose-900/50 text-slate-300 hover:text-white text-xs flex items-center justify-center" title="Close library (Esc)">
                   <i class="fa-solid fa-xmark"></i>
@@ -846,53 +849,60 @@
             </div>
           </div>
 
-          <!-- ROW 3: BOTTOM DAW TRANSPORT & QUICK CABINET BAR -->
-          <div class="relative z-10 shrink-0 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1" role="toolbar" aria-label="Transport controls">
+          <!-- ROW 3: BOTTOM DAW TRANSPORT — grouped zones: play | scrub | tempo | practice -->
+          <div class="relative z-10 shrink-0 flex flex-wrap items-center gap-2 pt-1" role="toolbar" aria-label="Transport controls">
+
+            <!-- Zone A: Primary playback (restart + hit are icon-only on small screens) -->
             <div class="flex items-center gap-2">
-              <span data-sound-status class="text-xs text-slate-400 hidden sm:inline max-w-[170px] truncate" title="Instrument sound status"></span><button onclick="toggleLabPlayback()" id="labPlayBtn" class="px-3.5 py-1.5 rounded-xl bg-neonMagenta hover:bg-pink-600 text-white font-mono text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-neonMagenta/25 active:scale-95 transition">
-                <i id="labPlayIcon" class="fa-solid fa-play"></i>
+              <button onclick="toggleLabPlayback()" id="labPlayBtn" class="px-4 py-2 rounded-xl bg-neonMagenta hover:bg-pink-600 text-white font-mono text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-md shadow-neonMagenta/25 active:scale-95 transition min-w-[130px] justify-center">
+                <i id="labPlayIcon" class="fa-solid fa-play text-base" aria-hidden="true"></i>
                 <span id="labPlayBtnText">START HIGHWAY</span>
               </button>
-              <button onclick="restartLabSong()" class="px-2.5 py-1.5 rounded-xl bg-panelBg hover:bg-slate-800 border border-panelBorder text-slate-200 font-mono text-xs font-bold active:scale-95 transition" title="Restart from Beat 0">
-                <i class="fa-solid fa-backward-step text-neonCyan"></i>
+              <button onclick="restartLabSong()" class="w-9 h-9 rounded-xl bg-panelBg hover:bg-slate-800 border border-panelBorder text-slate-200 flex items-center justify-center active:scale-95 transition" title="Restart from Beat 0" aria-label="Restart">
+                <i class="fa-solid fa-backward-step text-neonCyan" aria-hidden="true"></i>
               </button>
-              <button onclick="triggerManualTestHit()" class="px-2.5 py-1.5 rounded-xl bg-panelBg hover:bg-slate-800 border border-neonAmber/40 text-neonAmber font-mono text-xs font-bold active:scale-95 transition" title="Test Hit (Spacebar or Keys 1-6)">
-                <i class="fa-solid fa-bolt"></i> <span class="hidden sm:inline">Hit (Space)</span>
+              <button onclick="triggerManualTestHit()" class="w-9 h-9 rounded-xl bg-panelBg hover:bg-slate-800 border border-neonAmber/40 text-neonAmber flex items-center justify-center active:scale-95 transition" title="Test Hit (Spacebar or Keys 1-6)" aria-label="Test hit">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
               </button>
             </div>
 
-            <!-- Interactive Beat Scrubber & Section Loop Selector -->
-            <div class="flex-1 max-w-md hidden md:flex items-center gap-2 bg-panelBg border border-panelBorder rounded-xl px-3 py-1">
+            <!-- Zone B: Beat scrubber (full width below controls on mobile) -->
+            <div class="order-last w-full md:order-none md:w-auto md:flex-1 md:max-w-md flex items-center gap-2 bg-panelBg border border-panelBorder rounded-xl px-3 py-2">
               <span class="font-mono text-xs text-slate-400 shrink-0">Beat <strong id="labCurrentBeatText" class="text-neonCyan">0.0</strong>/<span id="labTotalBeatsText">24.0</span></span>
-              <input id="labBeatScrubber" type="range" min="0" max="24" step="0.5" value="0" oninput="scrubLabBeat(this.value)" class="w-full accent-neonCyan cursor-pointer" />
+              <input id="labBeatScrubber" type="range" min="0" max="24" step="0.5" value="0" oninput="scrubLabBeat(this.value)" class="w-full accent-neonCyan cursor-pointer touch-none" aria-label="Beat position" />
             </div>
 
-            <!-- Section Selector + Wait-for-Note + Reference Tab Drawer Button -->
-            <div class="flex items-center gap-1.5">
-              <select id="labSectionSelect" onchange="setLabSectionFilter(this.value)" class="bg-panelBg text-neonCyan font-mono text-xs font-bold px-2 py-1.5 rounded-xl border border-panelBorder">
+            <!-- Zone C: Practice controls (sections, wait-note, loop) -->
+            <div class="flex items-center gap-2">
+              <select id="labSectionSelect" onchange="setLabSectionFilter(this.value)" class="bg-panelBg text-neonCyan font-mono text-xs font-bold px-2 py-2 rounded-xl border border-panelBorder max-w-[150px]" aria-label="Section filter">
                 <option value="all">All Sections</option>
               </select>
 
-              <label class="inline-flex items-center gap-1 cursor-pointer bg-panelBg border border-panelBorder rounded-xl px-2.5 py-1.5 font-mono text-xs text-slate-300" title="Pause highway on each note until you play the right pitch">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-panelBg border border-panelBorder rounded-xl px-2.5 py-2 font-mono text-xs text-slate-300" title="Pause highway on each note until you play the right pitch">
                 <input type="checkbox" id="labWaitNoteToggle" onchange="toggleLabWaitForNote(this.checked)" class="accent-neonCyan rounded" />
-                <span>Wait-Note</span>
+                <span class="hidden sm:inline">Wait-Note</span>
+                <span class="sm:hidden">Wait</span>
               </label>
 
-              <label class="hidden sm:inline-flex items-center gap-1 cursor-pointer bg-panelBg border border-panelBorder rounded-xl px-2 py-1.5 font-mono text-xs text-slate-300">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-panelBg border border-panelBorder rounded-xl px-2.5 py-2 font-mono text-xs text-slate-300">
                 <input type="checkbox" id="labLoopToggle" checked onchange="toggleLabLoop(this.checked)" class="accent-neonAmber rounded" />
                 <span>Loop</span>
               </label>
+            </div>
 
-              <button onclick="openFullScore(false)" class="px-2.5 py-1.5 rounded-xl bg-neonAmber/15 hover:bg-neonAmber/25 border border-neonAmber/50 text-neonAmber font-mono text-xs font-bold flex items-center gap-1" title="Open the full song tablature score">
-                <i class="fa-solid fa-scroll"></i> <span>Tabs</span>
+            <!-- Zone D: Score & library (secondary actions) -->
+            <div class="flex items-center gap-2 ml-auto">
+              <button onclick="openFullScore(false)" class="px-3 py-2 rounded-xl bg-neonAmber/15 hover:bg-neonAmber/25 border border-neonAmber/50 text-neonAmber font-mono text-xs font-bold flex items-center gap-1.5" title="Open the full song tablature score">
+                <i class="fa-solid fa-scroll" aria-hidden="true"></i> <span class="hidden sm:inline">Tabs</span>
               </button>
 
-              <button onclick="toggleSongLibrary()" class="px-2.5 py-1.5 rounded-xl bg-neonCyan/15 hover:bg-neonCyan/25 border border-neonCyan/50 text-neonCyan font-mono text-xs font-bold flex items-center gap-1" title="Song Library &amp; Search (B)">
-                <i class="fa-solid fa-compact-disc"></i> <span class="hidden sm:inline">Songs</span>
+              <button onclick="toggleSongLibrary()" class="px-3 py-2 rounded-xl bg-neonCyan/15 hover:bg-neonCyan/25 border border-neonCyan/50 text-neonCyan font-mono text-xs font-bold flex items-center gap-1.5" title="Song Library &amp; Search (B)">
+                <i class="fa-solid fa-compact-disc" aria-hidden="true"></i> <span class="hidden sm:inline">Songs</span>
               </button>
             </div>
-          </div>
 
+            <span data-sound-status class="text-xs text-slate-500 hidden lg:inline max-w-[170px] truncate" title="Instrument sound status"></span>
+          </div>
         </div>
 
       </section>
@@ -1260,15 +1270,7 @@
       >
         <i class="fa-solid fa-scroll text-base text-neonAmber" aria-hidden="true"></i>
       </button>
-
-      <button
-        onclick="toggleRightCabinet('gemini')" id="rightBookmark-gemini"
-        class="w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-b from-fuchsia-600/30 to-cyan-500/30 hover:from-fuchsia-600/50 border border-r-0 border-neonCyan/50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-neonCyan"
-        title="AI Tab Studio â€” MP3 â†’ metadata â†’ AI â†’ JSON"
-        aria-label="Open AI Tab Studio"
-      >
-        <i class="fa-solid fa-wand-magic-sparkles text-base text-neonCyan" aria-hidden="true"></i>
-      </button>
+
 
       <button
         onclick="toggleRightCabinet('importer')" id="rightBookmark-importer"
@@ -1287,7 +1289,7 @@
       >
         <i class="fa-brands fa-youtube text-base text-neonMagenta" aria-hidden="true"></i>
       </button>
-    </div>
+    </nav>
 
   </div>
 
@@ -5670,7 +5672,10 @@ Transcribe the whole song if you know it. Otherwise transcribe the signature sec
       if (lenSel) lenSel.value = cfg.leniency || 'chill';
       if (speedSlider) speedSlider.value = cfg.speedPct || 75;
       if (speedLbl) speedLbl.textContent = `${cfg.speedPct || 75}%`;
-      if (effBpmLbl) effBpmLbl.textContent = `(${Math.round((song.bpm || 180) * ((cfg.speedPct || 75) / 100))} BPM)`;
+      const effBpmVal = Math.round((song.bpm || 180) * ((cfg.speedPct || 75) / 100));
+      if (effBpmLbl) effBpmLbl.textContent = `(${effBpmVal} BPM)`;
+      const effBpmBtn = document.getElementById('labSpeedBpmBtn');
+      if (effBpmBtn) effBpmBtn.textContent = `${effBpmVal} BPM`;
       if (waitChk) waitChk.checked = !!cfg.waitForNote;
       if (loopChk) loopChk.checked = cfg.loopSong !== false;
 
@@ -5836,18 +5841,64 @@ Transcribe the whole song if you know it. Otherwise transcribe the signature sec
       commitStateChange(100);
     };
 
-    window.setLabSpeedPct = function (val) {
+window.setLabSpeedPct = function (val, opts) {
       const pct = Math.max(25, Math.min(125, parseInt(val, 10) || 75));
+      const skipCommit = opts && opts.skipCommit === true;
       appState.labSettings.speedPct = pct;
       const song = getActiveRuviSong();
+      const effBpm = Math.round((song.bpm || 180) * (pct / 100));
       const speedLbl = document.getElementById('labSpeedPctLabel');
       const effBpmLbl = document.getElementById('labEffectiveBpmLabel');
       if (speedLbl) speedLbl.textContent = `${pct}%`;
-      const stageSpeed=document.getElementById('labSpeedSlider');if(stageSpeed)stageSpeed.value=pct;
-      if(scoreUi.open)syncScoreControls();
-      if (effBpmLbl) effBpmLbl.textContent = `(${Math.round((song.bpm || 180) * (pct / 100))} BPM)`;
+      const effBpmBtn = document.getElementById('labSpeedBpmBtn');
+      if (effBpmBtn) effBpmBtn.textContent = `${effBpm} BPM`;
+      const bpmInput = document.getElementById('labSpeedBpmInput');
+      if (bpmInput && document.activeElement !== bpmInput) bpmInput.value = effBpm;
+      const stageSpeed = document.getElementById('labSpeedSlider');
+      if (stageSpeed) stageSpeed.value = pct;
+      if (scoreUi.open) syncScoreControls();
+      if (effBpmLbl) effBpmLbl.textContent = `${effBpm} BPM`;
       applyYoutubePlaybackRate();
-      commitStateChange(80);
+      if (!skipCommit) commitStateChange(80);
+    };
+
+    window.adjustLabSpeedPct = function (delta) {
+      setLabSpeedPct((appState.labSettings.speedPct || 75) + delta);
+    };
+
+    window.toggleLabSpeedTypeIn = function () {
+      const btn = document.getElementById('labSpeedBpmBtn');
+      const input = document.getElementById('labSpeedBpmInput');
+      if (!btn || !input) return;
+      const isHidden = input.classList.contains("hidden");
+      btn.classList.toggle("hidden", !isHidden);
+      input.classList.toggle("hidden", isHidden);
+      if (isHidden) {
+        input.value = Math.round((getActiveRuviSong().bpm || 180) * ((appState.labSettings.speedPct || 75) / 100));
+        input.focus();
+        input.select();
+      } else {
+        btn.focus();
+      }
+    };
+
+    window.commitLabSpeedBpm = function (rawVal) {
+      const bpm = Math.max(40, Math.min(300, parseInt(rawVal, 10) || 180));
+      const song = getActiveRuviSong();
+      const base = song.bpm || 180;
+      const pct = Math.max(25, Math.min(125, Math.round((bpm / base) * 100)));
+      setLabSpeedPct(pct);
+      toggleLabSpeedTypeIn();
+    };
+
+    window.handleLabSpeedBpmKey = function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        commitLabSpeedBpm(event.target.value);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        toggleLabSpeedTypeIn();
+      }
     };
 
     window.setLabSectionFilter = function (sec) {
