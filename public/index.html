@@ -605,25 +605,43 @@
 
           <!-- 5. Tempo Speed Scaling (mobile) + 4-Track Band Quick-Mute Pills -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-            <!-- Tempo module: -/+ stepper, slider, tappable % → exact BPM type-in -->
-            <div id="tempoModule" class="flex items-center gap-2 bg-obsidian border border-panelBorder rounded-xl px-2.5 py-1.5 w-full sm:w-auto">
-              <button type="button" onclick="adjustLabSpeedPct(-5)" title="Slow down (−5%)" aria-label="Decrease speed"
-                class="w-9 h-9 shrink-0 rounded-lg bg-panelBg border border-panelBorder text-neonCyan font-mono text-sm font-black flex items-center justify-center active:scale-95 transition">−</button>
-              <div class="flex-1 min-w-0 flex flex-col gap-1">
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">Speed</span>
-                  <button type="button" id="labSpeedBpmBtn" onclick="toggleLabSpeedTypeIn()" title="Tap to type an exact BPM"
-                    class="font-mono text-xs font-black text-neonAmber hover:text-white transition">137 BPM</button>
+            <!-- Tempo module: -/+ stepper, slider, tappable % → exact BPM type-in + tap tempo + presets -->
+            <div id="tempoModule" class="flex flex-col gap-1 bg-obsidian border border-panelBorder rounded-xl px-2.5 py-1.5 w-full sm:w-auto">
+              <!-- Main tempo controls row -->
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="adjustLabSpeedPct(-5)" title="Slow down (−5%)" aria-label="Decrease speed"
+                  class="w-9 h-9 shrink-0 rounded-lg bg-panelBg border border-panelBorder text-neonCyan font-mono text-sm font-black flex items-center justify-center active:scale-95 transition">−</button>
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">Speed</span>
+                    <div class="flex items-center gap-2">
+                      <button type="button" id="labTapTempoBtn" onclick="tapTempo()" title="Tap tempo (tap 4+ times)"
+                        class="px-2 py-0.5 rounded bg-neonCyan/20 border border-neonCyan/50 text-neonCyan font-mono text-xs font-bold hover:bg-neonCyan/30 active:scale-95 transition">TAP</button>
+                      <button type="button" id="labSpeedBpmBtn" onclick="toggleLabSpeedTypeIn()" title="Tap to type an exact BPM"
+                        class="font-mono text-xs font-black text-neonAmber hover:text-white transition">137 BPM</button>
+                    </div>
+                  </div>
+                  <input id="labSpeedSlider" type="range" min="25" max="125" step="1" value="75" oninput="setLabSpeedPct(this.value)"
+                    class="w-full accent-neonMagenta cursor-pointer touch-none" aria-label="Practice speed" />
                 </div>
-                <input id="labSpeedSlider" type="range" min="25" max="125" step="1" value="75" oninput="setLabSpeedPct(this.value)"
-                  class="w-full accent-neonMagenta cursor-pointer touch-none" aria-label="Practice speed" />
+                <button type="button" onclick="adjustLabSpeedPct(5)" title="Speed up (+5%)" aria-label="Increase speed"
+                  class="w-9 h-9 shrink-0 rounded-lg bg-panelBg border border-panelBorder text-neonCyan font-mono text-sm font-black flex items-center justify-center active:scale-95 transition">+</button>
+                <input id="labSpeedBpmInput" type="number" inputmode="numeric" min="40" max="300" value="137"
+                  onkeydown="handleLabSpeedBpmKey(event)" onchange="commitLabSpeedBpm(this.value)"
+                  class="hidden w-16 bg-panelBg border border-neonAmber/60 rounded-lg px-2 py-1 text-center font-mono text-sm font-black text-neonAmber focus:outline-none focus:border-neonAmber"
+                  aria-label="Exact BPM value" />
               </div>
-              <button type="button" onclick="adjustLabSpeedPct(5)" title="Speed up (+5%)" aria-label="Increase speed"
-                class="w-9 h-9 shrink-0 rounded-lg bg-panelBg border border-panelBorder text-neonCyan font-mono text-sm font-black flex items-center justify-center active:scale-95 transition">+</button>
-              <input id="labSpeedBpmInput" type="number" inputmode="numeric" min="40" max="300" value="137"
-                onkeydown="handleLabSpeedBpmKey(event)" onchange="commitLabSpeedBpm(this.value)"
-                class="hidden w-16 bg-panelBg border border-neonAmber/60 rounded-lg px-2 py-1 text-center font-mono text-sm font-black text-neonAmber focus:outline-none focus:border-neonAmber"
-                aria-label="Exact BPM value" />
+              <!-- BPM preset row -->
+              <div class="flex items-center gap-1 flex-wrap">
+                <span class="font-mono text-xs text-slate-500 uppercase">Preset:</span>
+                <button type="button" onclick="setLabBPM(60)" class="px-1.5 py-0.5 rounded bg-panelBg border border-panelBorder text-neonCyan font-mono text-xs font-bold hover:bg-neonCyan/20 active:scale-95 transition">60</button>
+                <button type="button" onclick="setLabBPM(90)" class="px-1.5 py-0.5 rounded bg-panelBg border border-panelBorder text-neonCyan font-mono text-xs font-bold hover:bg-neonCyan/20 active:scale-95 transition">90</button>
+                <button type="button" onclick="setLabBPM(120)" class="px-1.5 py-0.5 rounded bg-panelBg border border-panelBorder text-neonCyan font-mono text-xs font-bold hover:bg-neonCyan/20 active:scale-95 transition">120</button>
+                <button type="button" onclick="setLabBPM(140)" class="px-1.5 py-0.5 rounded bg-panelBg border border-panelBorder text-neonCyan font-mono text-xs font-bold hover:bg-neonCyan/20 active:scale-95 transition">140</button>
+                <button type="button" onclick="setLabBPM(160)" class="px-1.5 py-0.5 rounded bg-panelBg border border-panelBorder text-neonCyan font-mono text-xs font-bold hover:bg-neonCyan/20 active:scale-95 transition">160</button>
+                <button type="button" id="labResetSongBPMBtn" onclick="resetToSongBPM()" title="Reset to song's original BPM"
+                  class="px-1.5 py-0.5 rounded bg-panelBg border border-neonAmber/50 text-neonAmber font-mono text-xs font-bold hover:bg-neonAmber/20 active:scale-95 transition">Song BPM</button>
+              </div>
             </div>
 
             <!-- Quick 1-Click 4-Track Band Mute Pills -->
@@ -5899,6 +5917,54 @@ window.setLabSpeedPct = function (val, opts) {
         event.preventDefault();
         toggleLabSpeedTypeIn();
       }
+    };
+
+    // Tap tempo detection
+    let tapTimes = [];
+    window.tapTempo = function () {
+      const now = Date.now();
+      tapTimes.push(now);
+      
+      // Keep only last 6 taps
+      if (tapTimes.length > 6) tapTimes = tapTimes.slice(-6);
+      
+      // Need at least 2 taps to calculate
+      if (tapTimes.length < 2) return;
+      
+      // Calculate intervals between taps
+      const intervals = [];
+      for (let i = 1; i < tapTimes.length; i++) {
+        intervals.push(tapTimes[i] - tapTimes[i - 1]);
+      }
+      
+      // Average interval
+      const avgInterval = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+      
+      // Convert to BPM (60000ms per minute / avg interval)
+      const detectedBPM = Math.round(60000 / avgInterval);
+      
+      // Clamp to reasonable range
+      const clampedBPM = Math.max(40, Math.min(300, detectedBPM));
+      
+      // Set the BPM
+      setLabBPM(clampedBPM);
+      
+      // Reset tap times after 2 seconds of no taps
+      clearTimeout(window._tapTimeout);
+      window._tapTimeout = setTimeout(() => { tapTimes = []; }, 2000);
+    };
+
+    window.setLabBPM = function (bpm) {
+      const song = getActiveRuviSong();
+      const base = song.bpm || 180;
+      const pct = Math.max(25, Math.min(125, Math.round((bpm / base) * 100)));
+      setLabSpeedPct(pct);
+    };
+
+    window.resetToSongBPM = function () {
+      const song = getActiveRuviSong();
+      const baseBPM = song.bpm || 180;
+      setLabBPM(baseBPM);
     };
 
     window.setLabSectionFilter = function (sec) {
