@@ -227,7 +227,7 @@
         <button onclick="toggleRightCabinet('gemini')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 hover:from-fuchsia-500 hover:to-cyan-400 text-white font-mono text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-purple-500/30 border border-white/20 active:scale-95 transition" title="AI Tab Studio: MP3 + YouTube link â†’ metadata â†’ any AI model â†’ importable chart" aria-label="Open AI Tab Studio">
           <i class="fa-solid fa-wand-magic-sparkles text-amber-200" aria-hidden="true"></i>
           <span>AI Studio</span>
-          <span class="hidden xl:inline text-[9px] bg-obsidian/50 px-1.5 py-0.5 rounded text-neonCyan">MP3â†’TAB</span>
+          <span class="hidden xl:inline text-xs bg-obsidian/50 px-1.5 py-0.5 rounded text-neonCyan">MP3â†’TAB</span>
         </button>
 
         <!-- Import/Export button -->
@@ -254,7 +254,7 @@
         <button onclick="toggleSettingsDrawer()" id="settingsDrawerBtn" class="hidden sm:flex px-2.5 py-1.5 rounded-lg bg-panelSurface hover:bg-slate-800 border border-panelBorder text-slate-200 font-mono text-[11px] font-bold items-center gap-1 active:scale-95 transition" aria-label="Audio and pace settings">
           <span id="audioStateDot" class="w-2 h-2 rounded-full bg-neonAmber animate-pulse"></span>
           <i class="fa-solid fa-sliders text-neonMagenta" aria-hidden="true"></i>
-          <i id="settingsDrawerChevron" class="fa-solid fa-chevron-down text-[9px] text-slate-400 transition-transform" aria-hidden="true"></i>
+          <i id="settingsDrawerChevron" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform" aria-hidden="true"></i>
         </button>
     </div>
 
@@ -393,7 +393,7 @@
               </div>
               <div class="text-center">
                 <div id="bpmValueDisplay" class="font-mono text-3xl font-black text-neonAmber leading-none">65</div>
-                <div class="font-mono text-[9px] text-slate-400">BPM</div>
+                <div class="font-mono text-xs text-slate-400">BPM</div>
               </div>
               <div class="flex gap-1">
                 <button onclick="changeBpm(2)" class="px-2 py-1.5 rounded-lg bg-neonEmerald/20 border border-neonEmerald/50 font-mono text-xs font-extrabold text-neonEmerald">+2</button>
@@ -425,7 +425,7 @@
           <div class="bg-obsidian border border-panelBorder rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs font-bold uppercase text-neonCyan">6-String Reference Tuner</span>
-              <span class="font-mono text-[9px] text-slate-400">Tap string</span>
+              <span class="font-mono text-xs text-slate-400">Tap string</span>
             </div>
             <div class="grid grid-cols-6 gap-1">
               <button onclick="playTunerString(82.41, '6E')" class="py-1.5 rounded bg-panelBg hover:bg-slate-800 border border-panelBorder font-mono text-xs font-bold text-slate-200">6E</button>
@@ -715,11 +715,11 @@
             <div class="col-span-12 sm:col-span-5 flex items-center gap-2.5 min-w-0">
               <div id="labHurtIconBox" class="w-8 h-8 rounded-lg bg-neonMagenta/20 border border-neonMagenta/50 flex flex-col items-center justify-center shrink-0">
                 <i id="labStatusHeartIcon" class="fa-solid fa-heart text-neonMagenta text-xs"></i>
-                <span id="labHpPercentText" class="font-mono text-[8px] font-black text-white leading-none">100%</span>
+                <span id="labHpPercentText" class="font-mono text-xs font-black text-white leading-none">100%</span>
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between mb-0.5">
-                  <span id="labLifespanTitle" class="font-mono text-[9px] uppercase tracking-wider font-extrabold text-neonCyan truncate">
+                  <span id="labLifespanTitle" class="font-mono text-xs uppercase tracking-wider font-extrabold text-neonCyan truncate">
                     ðŸ•¹ï¸ OSU! LIFESPAN
                   </span>
                   <span id="labLastJudgeBadge" class="font-mono text-xs font-black text-neonEmerald uppercase truncate">
@@ -729,7 +729,7 @@
                 <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden border border-panelBorder p-0.5">
                   <div id="labHpBarFill" class="h-full rounded-full bg-gradient-to-r from-neonMagenta via-neonAmber to-neonEmerald transition-all duration-150" style="width: 100%"></div>
                 </div>
-                <div id="labDiagnosticFeedback" class="font-mono text-[9px] text-slate-400 mt-0.5 truncate">
+                <div id="labDiagnosticFeedback" class="font-mono text-xs text-slate-400 mt-0.5 truncate">
                   Press Start Highway or Space / Keys 1â€“6 to test notes!
                 </div>
               </div>
@@ -742,7 +742,7 @@
                   <span id="labDetectedNoteText" class="font-mono text-base font-black text-neonCyan">--</span>
                   <span id="labDetectedFreqText" class="font-mono text-xs text-slate-400">0.0 Hz</span>
                 </div>
-                <div id="labDetectedFretHint" class="font-mono text-[9px] text-neonAmber truncate">
+                <div id="labDetectedFretHint" class="font-mono text-xs text-neonAmber truncate">
                   Mic/Aux: Standby
                 </div>
               </div>
@@ -750,22 +750,22 @@
                 <div class="w-16 h-2 bg-panelBg rounded-full overflow-hidden border border-panelBorder">
                   <div id="labInputLevelBar" class="h-full bg-gradient-to-r from-neonCyan via-neonEmerald to-neonMagenta transition-all duration-75" style="width: 2%"></div>
                 </div>
-                <span id="labTargetNoteHint" class="font-mono text-[9px] text-white font-bold">Next: --</span>
+                <span id="labTargetNoteHint" class="font-mono text-xs text-white font-bold">Next: --</span>
               </div>
             </div>
 
             <!-- Right (3 cols): Score, Combo, Accuracy -->
             <div class="col-span-5 sm:col-span-3 grid grid-cols-3 gap-1 text-center">
               <div class="bg-obsidian border border-panelBorder rounded-lg py-1 px-1">
-                <div class="font-mono text-[8px] text-slate-400 uppercase">Score</div>
+                <div class="font-mono text-xs text-slate-400 uppercase">Score</div>
                 <div id="labScoreText" class="font-mono text-xs sm:text-sm font-black text-white">0</div>
               </div>
               <div class="bg-obsidian border border-panelBorder rounded-lg py-1 px-1">
-                <div class="font-mono text-[8px] text-slate-400 uppercase">Combo</div>
+                <div class="font-mono text-xs text-slate-400 uppercase">Combo</div>
                 <div id="labComboText" class="font-mono text-xs sm:text-sm font-black text-neonAmber">0x</div>
               </div>
               <div class="bg-obsidian border border-panelBorder rounded-lg py-1 px-1">
-                <div class="font-mono text-[8px] text-slate-400 uppercase">Acc</div>
+                <div class="font-mono text-xs text-slate-400 uppercase">Acc</div>
                 <div id="labAccuracyText" class="font-mono text-xs sm:text-sm font-black text-neonCyan">100%</div>
               </div>
             </div>
@@ -783,9 +783,9 @@
                   <i class="fa-brands fa-youtube"></i> YT MUSIC SYNC
                 </span>
                 <div class="flex items-center gap-1">
-                  <button onclick="adjustSongYtOffset(-0.1)" class="px-1.5 py-0.5 rounded bg-panelSurface text-[9px] font-mono text-slate-300 hover:text-white" title="Shift Tab Earlier (-0.1s)">-0.1s</button>
-                  <span id="ytOffsetLabel" class="font-mono text-[9px] text-neonCyan font-bold">0.0s</span>
-                  <button onclick="adjustSongYtOffset(0.1)" class="px-1.5 py-0.5 rounded bg-panelSurface text-[9px] font-mono text-slate-300 hover:text-white" title="Shift Tab Later (+0.1s)">+0.1s</button>
+                  <button onclick="adjustSongYtOffset(-0.1)" class="px-1.5 py-0.5 rounded bg-panelSurface text-xs font-mono text-slate-300 hover:text-white" title="Shift Tab Earlier (-0.1s)">-0.1s</button>
+                  <span id="ytOffsetLabel" class="font-mono text-xs text-neonCyan font-bold">0.0s</span>
+                  <button onclick="adjustSongYtOffset(0.1)" class="px-1.5 py-0.5 rounded bg-panelSurface text-xs font-mono text-slate-300 hover:text-white" title="Shift Tab Later (+0.1s)">+0.1s</button>
                   <button onclick="toggleYtDockMinimize()" class="ml-1 text-slate-400 hover:text-white text-xs" title="Minimize/Expand Video">
                     <i class="fa-solid fa-window-minimize"></i>
                   </button>
@@ -810,19 +810,19 @@
 
               <div class="grid grid-cols-4 gap-2 my-3 w-full max-w-md">
                 <div class="bg-panelBg border border-panelBorder rounded-xl p-2">
-                  <div class="font-mono text-[9px] text-slate-400 uppercase">Rank</div>
+                  <div class="font-mono text-xs text-slate-400 uppercase">Rank</div>
                   <div id="labModalGrade" class="font-display text-xl font-black text-neonAmber">F</div>
                 </div>
                 <div class="bg-panelBg border border-panelBorder rounded-xl p-2">
-                  <div class="font-mono text-[9px] text-slate-400 uppercase">Score</div>
+                  <div class="font-mono text-xs text-slate-400 uppercase">Score</div>
                   <div id="labModalScore" class="font-mono text-sm font-black text-white">0</div>
                 </div>
                 <div class="bg-panelBg border border-panelBorder rounded-xl p-2">
-                  <div class="font-mono text-[9px] text-slate-400 uppercase">Max Combo</div>
+                  <div class="font-mono text-xs text-slate-400 uppercase">Max Combo</div>
                   <div id="labModalCombo" class="font-mono text-sm font-black text-neonCyan">0x</div>
                 </div>
                 <div class="bg-panelBg border border-panelBorder rounded-xl p-2">
-                  <div class="font-mono text-[9px] text-slate-400 uppercase">Accuracy</div>
+                  <div class="font-mono text-xs text-slate-400 uppercase">Accuracy</div>
                   <div id="labModalAcc" class="font-mono text-sm font-black text-neonEmerald">0%</div>
                 </div>
               </div>
@@ -842,8 +842,8 @@
           </div>
 
           <!-- ROW 3: BOTTOM DAW TRANSPORT & QUICK CABINET BAR -->
-          <div class="relative z-10 shrink-0 flex flex-wrap items-center justify-between gap-2 pt-0.5">
-            <div class="flex items-center gap-1.5">
+          <div class="relative z-10 shrink-0 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1" role="toolbar" aria-label="Transport controls">
+            <div class="flex items-center gap-2">
               <span data-sound-status class="text-xs text-slate-400 hidden sm:inline max-w-[170px] truncate" title="Instrument sound status"></span><button onclick="toggleLabPlayback()" id="labPlayBtn" class="px-3.5 py-1.5 rounded-xl bg-neonMagenta hover:bg-pink-600 text-white font-mono text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-neonMagenta/25 active:scale-95 transition">
                 <i id="labPlayIcon" class="fa-solid fa-play"></i>
                 <span id="labPlayBtnText">START HIGHWAY</span>
@@ -1020,9 +1020,9 @@
           <div class="bg-gradient-to-br from-purple-950/50 via-obsidian to-cyan-950/40 border border-purple-500/40 rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-xs uppercase tracking-widest text-neonCyan font-black">âœ¨ AI TAB STUDIO Â· MP3 â†’ METADATA â†’ AI â†’ JSON â†’ PLAY</span>
-              <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 shrink-0">RuviSong v4</span>
+              <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 shrink-0">RuviSong v4</span>
             </div>
-            <ol class="grid grid-cols-4 gap-1 font-mono text-[9px] uppercase font-bold">
+            <ol class="grid grid-cols-4 gap-1 font-mono text-xs uppercase font-bold">
               <li id="aiStep-1" class="px-1.5 py-1 rounded-lg bg-panelBg border border-panelBorder text-slate-500 text-center truncate">1 Song</li>
               <li id="aiStep-2" class="px-1.5 py-1 rounded-lg bg-panelBg border border-panelBorder text-slate-500 text-center truncate">2 Analyze</li>
               <li id="aiStep-3" class="px-1.5 py-1 rounded-lg bg-panelBg border border-panelBorder text-slate-500 text-center truncate">3 Hand off</li>
@@ -1046,9 +1046,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input id="geminiYoutubeUrlInput" type="text" oninput="previewGeminiYoutubeId(this.value)" placeholder="https://www.youtube.com/watch?v=â€¦" class="sm:col-span-2 w-full bg-panelBg border border-neonMagenta/50 rounded-lg px-2.5 py-1.5 font-mono text-xs text-neonCyan focus:border-neonMagenta focus:outline-none" />
               <div class="flex items-center gap-1 bg-panelBg border border-panelBorder rounded-lg px-2 py-1" title="Seconds into the YouTube video where chart beat 0 lands. Left at 0, the analysis fills in the first onset.">
-                <span class="font-mono text-[9px] text-slate-400">Beat 0 @</span>
+                <span class="font-mono text-xs text-slate-400">Beat 0 @</span>
                 <input id="geminiYtOffsetInput" type="number" step="0.1" placeholder="auto" class="w-full bg-transparent font-mono text-xs text-neonAmber font-bold focus:outline-none" />
-                <span class="font-mono text-[9px] text-slate-500">s</span>
+                <span class="font-mono text-xs text-slate-500">s</span>
               </div>
             </div>
             <div id="geminiYtPreviewStatus" class="font-mono text-xs text-slate-400">
@@ -1066,7 +1066,7 @@
             <label id="geminiDropZone" ondragover="handleGeminiAudioDragOver(event)" ondragleave="handleGeminiAudioDragLeave(event)" ondrop="handleGeminiAudioDrop(event)" class="block border-2 border-dashed border-panelBorder hover:border-neonCyan/60 rounded-xl p-3 text-center cursor-pointer transition">
               <input id="geminiMp3FileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" onchange="handleGeminiFileSelect(this)" class="hidden" />
               <div class="font-mono text-[11px] text-slate-300"><i class="fa-solid fa-file-audio text-neonCyan mr-1"></i> Drop an MP3 / WAV here or <span class="text-neonCyan underline">browse</span></div>
-              <div class="font-mono text-[9px] text-slate-500 mt-0.5">Decoded and analyzed in this browser only â€” nothing is uploaded.</div>
+              <div class="font-mono text-xs text-slate-500 mt-0.5">Decoded and analyzed in this browser only â€” nothing is uploaded.</div>
             </label>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1086,7 +1086,7 @@
             </button>
 
             <div id="geminiProgressWrap" class="hidden space-y-1">
-              <div class="flex items-center justify-between font-mono text-[9px] text-slate-400">
+              <div class="flex items-center justify-between font-mono text-xs text-slate-400">
                 <span id="geminiProgressLabel">Decoding audioâ€¦</span>
                 <span id="geminiProgressPct">0%</span>
               </div>
@@ -1099,24 +1099,24 @@
 
             <div id="geminiResultTiles" class="hidden grid grid-cols-4 gap-1.5">
               <div class="bg-panelBg border border-panelBorder rounded-lg p-1.5 min-w-0">
-                <div class="font-mono text-[9px] text-slate-400 uppercase">BPM</div>
+                <div class="font-mono text-xs text-slate-400 uppercase">BPM</div>
                 <div id="dspTileBpm" class="font-mono text-sm font-black text-neonAmber truncate">â€”</div>
-                <div id="dspTileBpmSub" class="font-mono text-[9px] text-slate-500 truncate"></div>
+                <div id="dspTileBpmSub" class="font-mono text-xs text-slate-500 truncate"></div>
               </div>
               <div class="bg-panelBg border border-panelBorder rounded-lg p-1.5 min-w-0">
-                <div class="font-mono text-[9px] text-slate-400 uppercase">Key</div>
+                <div class="font-mono text-xs text-slate-400 uppercase">Key</div>
                 <div id="dspTileKey" class="font-mono text-sm font-black text-neonPurple truncate">â€”</div>
-                <div id="dspTileKeySub" class="font-mono text-[9px] text-slate-500 truncate"></div>
+                <div id="dspTileKeySub" class="font-mono text-xs text-slate-500 truncate"></div>
               </div>
               <div class="bg-panelBg border border-panelBorder rounded-lg p-1.5 min-w-0">
-                <div class="font-mono text-[9px] text-slate-400 uppercase">Length</div>
+                <div class="font-mono text-xs text-slate-400 uppercase">Length</div>
                 <div id="dspTileLen" class="font-mono text-sm font-black text-white truncate">â€”</div>
-                <div id="dspTileLenSub" class="font-mono text-[9px] text-slate-500 truncate"></div>
+                <div id="dspTileLenSub" class="font-mono text-xs text-slate-500 truncate"></div>
               </div>
               <div class="bg-panelBg border border-panelBorder rounded-lg p-1.5 min-w-0">
-                <div class="font-mono text-[9px] text-slate-400 uppercase">Beat 0</div>
+                <div class="font-mono text-xs text-slate-400 uppercase">Beat 0</div>
                 <div id="dspTileOnset" class="font-mono text-sm font-black text-neonEmerald truncate">â€”</div>
-                <div id="dspTileOnsetSub" class="font-mono text-[9px] text-slate-500 truncate"></div>
+                <div id="dspTileOnsetSub" class="font-mono text-xs text-slate-500 truncate"></div>
               </div>
             </div>
             <div id="geminiResultNotes" class="hidden font-mono text-xs text-slate-400 leading-snug"></div>
@@ -1299,7 +1299,7 @@
       <li class="flex-1">
         <button
           onclick="switchMainTab('ruvikyu')" data-tab="ruvikyu"
-          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-neonMagenta font-mono text-[9px] font-bold active:bg-neonMagenta/10 transition-colors"
+          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-neonMagenta font-mono text-xs font-bold active:bg-neonMagenta/10 transition-colors"
           aria-current="page"
         >
           <i class="fa-solid fa-gamepad text-base" aria-hidden="true"></i>
@@ -1309,7 +1309,7 @@
       <li class="flex-1">
         <button
           onclick="switchMainTab('roadmap')" data-tab="roadmap"
-          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-slate-400 font-mono text-[9px] font-bold active:bg-white/5 transition-colors"
+          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-slate-400 font-mono text-xs font-bold active:bg-white/5 transition-colors"
         >
           <i class="fa-solid fa-map-location-dot text-base" aria-hidden="true"></i>
           <span>Roadmap</span>
@@ -1318,7 +1318,7 @@
       <li class="flex-1">
         <button
           onclick="switchMainTab('workbook')" data-tab="workbook"
-          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-slate-400 font-mono text-[9px] font-bold active:bg-white/5 transition-colors"
+          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-slate-400 font-mono text-xs font-bold active:bg-white/5 transition-colors"
         >
           <i class="fa-solid fa-dumbbell text-base" aria-hidden="true"></i>
           <span>Workbook</span>
@@ -1327,7 +1327,7 @@
       <li class="flex-1">
         <button
           onclick="switchMainTab('videos')" data-tab="videos"
-          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-slate-400 font-mono text-[9px] font-bold active:bg-white/5 transition-colors"
+          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-slate-400 font-mono text-xs font-bold active:bg-white/5 transition-colors"
         >
           <i class="fa-solid fa-film text-base" aria-hidden="true"></i>
           <span>Videos</span>
@@ -1336,7 +1336,7 @@
       <li class="flex-1">
         <button
           onclick="switchMainTab('sync')" data-tab="sync"
-          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-slate-400 font-mono text-[9px] font-bold active:bg-white/5 transition-colors"
+          class="mobile-tab-btn w-full h-full flex flex-col items-center justify-center gap-0.5 text-slate-400 font-mono text-xs font-bold active:bg-white/5 transition-colors"
         >
           <i class="fa-solid fa-cloud-arrow-up text-base" aria-hidden="true"></i>
           <span>Sync</span>
@@ -1682,10 +1682,10 @@
       if (!pill || !txt) return;
 
       if (cloudOnline) {
-        pill.className = "font-mono text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-neonEmerald border border-neonEmerald/40 inline-flex items-center gap-1 hover:bg-emerald-500/25 transition truncate";
+        pill.className = "font-mono text-xs px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-neonEmerald border border-neonEmerald/40 inline-flex items-center gap-1 hover:bg-emerald-500/25 transition truncate";
         txt.textContent = "ðŸŸ¢ CLOUD LIVE SYNC";
       } else {
-        pill.className = "font-mono text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-neonAmber border border-neonAmber/40 inline-flex items-center gap-1 hover:bg-amber-500/25 transition truncate";
+        pill.className = "font-mono text-xs px-1.5 py-0.5 rounded-full bg-amber-500/15 text-neonAmber border border-neonAmber/40 inline-flex items-center gap-1 hover:bg-amber-500/25 transition truncate";
         txt.textContent = "ðŸŸ¡ LOCAL+TAB SYNC";
       }
     }
@@ -2676,14 +2676,14 @@ E|--0---0---0---0-------------------------------|--x---x---x---x---x---x---x---x
         const bpm = Number(s.bpm) || 160;
 
         const badge = r.isCustom
-          ? '<span class="px-1.5 py-0.5 rounded bg-neonCyan/15 text-neonCyan border border-neonCyan/40 font-mono text-[9px] font-black">â˜… ADDED</span>'
-          : '<span class="px-1.5 py-0.5 rounded bg-neonAmber/15 text-neonAmber border border-neonAmber/40 font-mono text-[9px] font-black">ðŸ”¥ OFFICIAL</span>';
+          ? '<span class="px-1.5 py-0.5 rounded bg-neonCyan/15 text-neonCyan border border-neonCyan/40 font-mono text-xs font-black">â˜… ADDED</span>'
+          : '<span class="px-1.5 py-0.5 rounded bg-neonAmber/15 text-neonAmber border border-neonAmber/40 font-mono text-xs font-black">ðŸ”¥ OFFICIAL</span>';
         const ytBadge = r.hasYt
-          ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40 font-mono text-[9px] font-black">ðŸŽµ YT</span>'
+          ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/40 font-mono text-xs font-black">ðŸŽµ YT</span>'
           : '';
         const rankBadge = r.score
-          ? `<span class="px-1.5 py-0.5 rounded bg-neonEmerald/15 text-neonEmerald border border-neonEmerald/40 font-mono text-[9px] font-black">${escapeHtml(r.score.grade)} Â· ${Number(r.score.acc) || 0}%</span>`
-          : '<span class="px-1.5 py-0.5 rounded bg-panelBg text-slate-500 border border-panelBorder font-mono text-[9px] font-black">UNPLAYED</span>';
+          ? `<span class="px-1.5 py-0.5 rounded bg-neonEmerald/15 text-neonEmerald border border-neonEmerald/40 font-mono text-xs font-black">${escapeHtml(r.score.grade)} Â· ${Number(r.score.acc) || 0}%</span>`
+          : '<span class="px-1.5 py-0.5 rounded bg-panelBg text-slate-500 border border-panelBorder font-mono text-xs font-black">UNPLAYED</span>';
 
         const removeBtn = armed
           ? `<button onclick="requestRemoveSong('${sid}')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-mono text-xs font-black uppercase animate-pulse" title="Click again to confirm">Confirm?</button>`
@@ -2694,15 +2694,15 @@ E|--0---0---0---0-------------------------------|--x---x---x---x---x---x---x---x
             <div class="min-w-0">
               <div class="flex items-start justify-between gap-2">
                 <div class="font-display font-black text-xs text-white leading-tight line-clamp-2">${escapeHtml(s.title)}</div>
-                ${isActive ? '<span class="shrink-0 px-1.5 py-0.5 rounded bg-neonMagenta text-white font-mono text-[9px] font-black">LOADED</span>' : ''}
+                ${isActive ? '<span class="shrink-0 px-1.5 py-0.5 rounded bg-neonMagenta text-white font-mono text-xs font-black">LOADED</span>' : ''}
               </div>
               <div class="font-mono text-xs text-slate-400 truncate mt-0.5">${escapeHtml(s.artist || 'Unknown Artist')}</div>
             </div>
 
             <div class="flex flex-wrap items-center gap-1">
               ${badge}${ytBadge}
-              <span class="px-1.5 py-0.5 rounded bg-panelBg text-slate-300 border border-panelBorder font-mono text-[9px] font-black">${bpm} BPM</span>
-              <span class="px-1.5 py-0.5 rounded bg-panelBg text-neonPurple border border-panelBorder font-mono text-[9px] font-black">${escapeHtml(s.key || 'Standard')}</span>
+              <span class="px-1.5 py-0.5 rounded bg-panelBg text-slate-300 border border-panelBorder font-mono text-xs font-black">${bpm} BPM</span>
+              <span class="px-1.5 py-0.5 rounded bg-panelBg text-neonPurple border border-panelBorder font-mono text-xs font-black">${escapeHtml(s.key || 'Standard')}</span>
               ${rankBadge}
             </div>
 
@@ -3518,7 +3518,7 @@ E|---------------------------------|`
           <button onclick="cycleStrumSlot(${idx})" id="strumSlot-${idx}" class="p-2 rounded-xl border ${colorStyle} flex flex-col items-center justify-between transition-all cursor-pointer hover:border-neonCyan active:scale-95">
             <span class="font-mono text-xs font-bold ${idx % 2 === 0 ? 'text-white' : 'text-slate-400'}">${beatLabels[idx]}</span>
             <span class="font-mono text-xl sm:text-2xl font-black my-0.5 leading-none">${sym}</span>
-            <span class="font-mono text-[9px] uppercase tracking-wider text-slate-300">${subLabel}</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-300">${subLabel}</span>
           </button>
         `;
       }).join('');
@@ -3763,7 +3763,7 @@ E|---------------------------------|`
 
               <div class="flex flex-wrap items-center gap-1.5 bg-obsidian p-2 rounded-xl border border-panelBorder shrink-0">
                 <div class="px-1.5">
-                  <div class="font-mono text-[9px] text-slate-400 uppercase">Clean BPM</div>
+                  <div class="font-mono text-xs text-slate-400 uppercase">Clean BPM</div>
                   <div class="font-mono text-xs font-black text-neonEmerald">${curBpm} <span class="text-slate-500">/ ${d.goalBpm}</span></div>
                 </div>
                 <button onclick="adjustDrillRecordBpm('${d.id}', -2)" class="px-2.5 py-1.5 rounded-lg bg-panelBg hover:bg-slate-800 border border-panelBorder font-mono text-xs font-bold text-slate-300 active:scale-95 transition">-2</button>
@@ -3849,7 +3849,7 @@ E|---------------------------------|`
                         <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCoverTier('${t.key}', this.checked)" class="w-3.5 h-3.5 accent-neonEmerald shrink-0" />
                       </label>
                       <button onclick="loadDrillIntoDeck(${t.bpmVal}, 'animeChorus', '${song.title.replace(/'/g, "")} (${t.label})')" class="mt-1.5 font-mono text-[11px] font-bold text-neonCyan hover:underline text-left">
-                        <i class="fa-solid fa-play mr-1 text-[9px]"></i>${t.bpmVal} BPM
+                        <i class="fa-solid fa-play mr-1 text-xs"></i>${t.bpmVal} BPM
                       </button>
                     </div>
                   `;
@@ -5268,7 +5268,7 @@ Transcribe the whole song if you know it. Otherwise transcribe the signature sec
               <div class="font-display font-black text-xs text-white leading-tight">${escapeHtml(s.title)}</div>
               <div class="font-mono text-xs text-slate-400 truncate">${escapeHtml(s.artist)}</div>
             </div>
-            <span class="shrink-0 px-1.5 py-0.5 rounded font-mono text-[9px] font-black ${r.warnings.length ? 'bg-neonAmber/15 text-neonAmber border border-neonAmber/40' : 'bg-neonEmerald/15 text-neonEmerald border border-neonEmerald/40'}">${r.warnings.length ? 'READY Â· FIXED' : 'READY'}</span>
+            <span class="shrink-0 px-1.5 py-0.5 rounded font-mono text-xs font-black ${r.warnings.length ? 'bg-neonAmber/15 text-neonAmber border border-neonAmber/40' : 'bg-neonEmerald/15 text-neonEmerald border border-neonEmerald/40'}">${r.warnings.length ? 'READY Â· FIXED' : 'READY'}</span>
           </div>
           <div class="font-mono text-xs text-slate-300 leading-snug">
             ${s.bpm} BPM Â· ${escapeHtml(s.key)} Â· <span class="text-neonCyan">${s.notes.length} notes</span> Â· ${sections.length} section${sections.length === 1 ? '' : 's'} Â· ${Math.ceil(s.totalBeats / 4)} bars (${fmtClock(secs)}) Â· ${bandTxt} Â· ${ytTxt}
