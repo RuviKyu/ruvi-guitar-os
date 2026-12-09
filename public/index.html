@@ -153,6 +153,39 @@
     .score-input:invalid{border-color:#fb7185}.score-button:focus-visible,.score-control select:focus-visible{outline:2px solid #00f5d4;outline-offset:2px}
     @media(max-width:640px){.score-header h2{overflow-wrap:anywhere}.score-header{gap:8px}.score-toolbar{max-height:29vh;overflow-y:auto}.score-toolbar .score-button,.score-control select{min-height:40px}.score-controls{width:100%;gap:6px}.score-control{flex:1;min-width:0}.score-control select{width:100%;max-width:none}.score-hint{display:none}.score-scroll{padding:10px 6px}.score-inspector{max-height:46%;padding:12px}.score-inspector .score-actions .score-button{min-height:40px}.score-system{margin-bottom:12px}.score-header .score-button{min-height:40px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+    /* ===================================================================== */
+    /* v4.5 MOBILE TRANSPORT + RESPONSIVE DENSITY                      */
+    /* ===================================================================== */
+    /* DAW practice zone: inline on desktop, dropdown on narrow screens */
+    @media (max-width: 640px) {
+      #dawZoneC { display: none; }
+      #dawZoneC.daw-open {
+        display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+        position: absolute; top: calc(100% + 6px); right: 0; z-index: 40;
+        min-width: 230px; padding: 10px;
+        background-color: #0b1120; border: 1px solid #334155; border-radius: 14px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.6);
+      }
+      #dawZoneC.daw-open #labSectionSelect { max-width: none; width: 100%; }
+    }
+    @media (min-width: 641px) { #dawPracticeToggle { display: none; } }
+
+    /* Phone landscape: shave vertical chrome so the highway stays visible */
+    @media (orientation: landscape) and (max-height: 480px) {
+      #dawBrandRow { height: 2.25rem; }
+      #dawBrandIdentity { display: none; }
+      #dawTransportBar { padding-top: 0; row-gap: 4px; }
+      body { font-size: 13px; }
+    }
+
+    /* Touch devices: enforce 44px targets on primary controls */
+    @media (pointer: coarse) {
+      [role="toolbar"] button, nav button, header button, [role="toolbar"] select,
+      #tempoModule button, #tempoModule input[type="number"] {
+        min-height: 44px; min-width: 44px;
+      }
+    }
   </style>
 </head>
 <body class="bg-obsidian bg-cyber-grid h-[100dvh] w-full overflow-hidden flex flex-col selection:bg-neonMagenta selection:text-white">
@@ -177,10 +210,10 @@
   <header class="shrink-0 bg-obsidian/95 backdrop-blur-xl border-b border-panelBorder z-40 relative">
 
     <!-- ROW 1: Brand + Sync Status + (mobile) right actions -->
-    <div class="flex items-center justify-between px-3 h-11 gap-2 border-b border-panelBorder/50">
+    <div id="dawBrandRow" class="flex items-center justify-between px-3 h-11 gap-2 border-b border-panelBorder/50">
 
       <!-- Left: Brand Identity -->
-      <div class="flex items-center gap-2 min-w-0 shrink-0">
+      <div id="dawBrandIdentity" class="flex items-center gap-2 min-w-0 shrink-0">
         <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-neonMagenta via-rose-600 to-neonAmber flex items-center justify-center shadow-md shadow-neonMagenta/25 shrink-0">
           <i class="fa-solid fa-bolt-lightning text-white text-xs"></i>
         </div>
@@ -868,7 +901,7 @@
           </div>
 
           <!-- ROW 3: BOTTOM DAW TRANSPORT — grouped zones: play | scrub | tempo | practice -->
-          <div class="relative z-10 shrink-0 flex flex-wrap items-center gap-2 pt-1" role="toolbar" aria-label="Transport controls">
+          <div id="dawTransportBar" class="relative z-10 shrink-0 flex flex-wrap items-center gap-2 pt-1" role="toolbar" aria-label="Transport controls">
 
             <!-- Zone A: Primary playback (restart + hit are icon-only on small screens) -->
             <div class="flex items-center gap-2">
@@ -890,22 +923,29 @@
               <input id="labBeatScrubber" type="range" min="0" max="24" step="0.5" value="0" oninput="scrubLabBeat(this.value)" class="w-full accent-neonCyan cursor-pointer touch-none" aria-label="Beat position" />
             </div>
 
-            <!-- Zone C: Practice controls (sections, wait-note, loop) -->
-            <div class="flex items-center gap-2">
-              <select id="labSectionSelect" onchange="setLabSectionFilter(this.value)" class="bg-panelBg text-neonCyan font-mono text-xs font-bold px-2 py-2 rounded-xl border border-panelBorder max-w-[150px]" aria-label="Section filter">
-                <option value="all">All Sections</option>
-              </select>
+            <!-- Zone C: Practice controls — inline on desktop, dropdown on mobile -->
+            <div class="relative" id="dawPracticeWrap">
+              <button type="button" id="dawPracticeToggle" onclick="toggleDawPracticeMenu()" aria-expanded="false" aria-controls="dawZoneC"
+                class="daw-toggle w-9 h-9 rounded-xl bg-panelBg hover:bg-slate-800 border border-panelBorder text-slate-300 flex items-center justify-center active:scale-95 transition"
+                title="Practice controls" aria-label="Toggle practice controls">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+              </button>
+              <div id="dawZoneC" class="flex items-center gap-2">
+                <select id="labSectionSelect" onchange="setLabSectionFilter(this.value)" class="bg-panelBg text-neonCyan font-mono text-xs font-bold px-2 py-2 rounded-xl border border-panelBorder max-w-[150px]" aria-label="Section filter">
+                  <option value="all">All Sections</option>
+                </select>
 
-              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-panelBg border border-panelBorder rounded-xl px-2.5 py-2 font-mono text-xs text-slate-300" title="Pause highway on each note until you play the right pitch">
-                <input type="checkbox" id="labWaitNoteToggle" onchange="toggleLabWaitForNote(this.checked)" class="accent-neonCyan rounded" />
-                <span class="hidden sm:inline">Wait-Note</span>
-                <span class="sm:hidden">Wait</span>
-              </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-panelBg border border-panelBorder rounded-xl px-2.5 py-2 font-mono text-xs text-slate-300" title="Pause highway on each note until you play the right pitch">
+                  <input type="checkbox" id="labWaitNoteToggle" onchange="toggleLabWaitForNote(this.checked)" class="accent-neonCyan rounded" />
+                  <span class="hidden sm:inline">Wait-Note</span>
+                  <span class="sm:hidden">Wait</span>
+                </label>
 
-              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-panelBg border border-panelBorder rounded-xl px-2.5 py-2 font-mono text-xs text-slate-300">
-                <input type="checkbox" id="labLoopToggle" checked onchange="toggleLabLoop(this.checked)" class="accent-neonAmber rounded" />
-                <span>Loop</span>
-              </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-panelBg border border-panelBorder rounded-xl px-2.5 py-2 font-mono text-xs text-slate-300">
+                  <input type="checkbox" id="labLoopToggle" checked onchange="toggleLabLoop(this.checked)" class="accent-neonAmber rounded" />
+                  <span>Loop</span>
+                </label>
+              </div>
             </div>
 
             <!-- Zone D: Score & library (secondary actions) -->
@@ -1522,6 +1562,7 @@
       }
       merged.labSettings.soundQuality=merged.labSettings.soundQuality==='basic'?'basic':'sampled';
       merged.labSettings.roomPct=Math.max(0,Math.min(35,Number(merged.labSettings.roomPct??12)||0));
+      merged.labSettings.speedPct=Math.max(25,Math.min(125,Number(merged.labSettings.speedPct??75)||75));
       merged.customSongs = sanitizeCustomSongList(merged.customSongs);
       const h = merged.aiHandoff;
       merged.aiHandoff = (h && typeof h === 'object' && !Array.isArray(h)) ? {
@@ -5919,39 +5960,29 @@ window.setLabSpeedPct = function (val, opts) {
       }
     };
 
-    // Tap tempo detection
-    let tapTimes = [];
+    // Tap tempo detection (lab BPM module — separate from the metronome tapTimes)
+    let labTapTimes = [];
     window.tapTempo = function () {
-      const now = Date.now();
-      tapTimes.push(now);
-      
-      // Keep only last 6 taps
-      if (tapTimes.length > 6) tapTimes = tapTimes.slice(-6);
-      
-      // Need at least 2 taps to calculate
-      if (tapTimes.length < 2) return;
-      
-      // Calculate intervals between taps
-      const intervals = [];
-      for (let i = 1; i < tapTimes.length; i++) {
-        intervals.push(tapTimes[i] - tapTimes[i - 1]);
+      const now = performance.now();
+      // Reset if more than 2s since last tap (stale sequence)
+      if (labTapTimes.length && now - labTapTimes[labTapTimes.length - 1] > 2000) labTapTimes = [];
+      labTapTimes.push(now);
+      if (labTapTimes.length > 6) labTapTimes.shift();
+
+      // Visual feedback on the TAP button
+      const tapBtn = document.getElementById('labTapTempoBtn');
+      if (tapBtn) {
+        tapBtn.classList.add('bg-neonCyan/50');
+        setTimeout(() => tapBtn.classList.remove('bg-neonCyan/50'), 120);
       }
-      
-      // Average interval
+
+      if (labTapTimes.length < 2) return;
+
+      const intervals = [];
+      for (let i = 1; i < labTapTimes.length; i++) intervals.push(labTapTimes[i] - labTapTimes[i - 1]);
       const avgInterval = intervals.reduce((a, b) => a + b, 0) / intervals.length;
-      
-      // Convert to BPM (60000ms per minute / avg interval)
       const detectedBPM = Math.round(60000 / avgInterval);
-      
-      // Clamp to reasonable range
-      const clampedBPM = Math.max(40, Math.min(300, detectedBPM));
-      
-      // Set the BPM
-      setLabBPM(clampedBPM);
-      
-      // Reset tap times after 2 seconds of no taps
-      clearTimeout(window._tapTimeout);
-      window._tapTimeout = setTimeout(() => { tapTimes = []; }, 2000);
+      setLabBPM(Math.max(40, Math.min(300, detectedBPM)));
     };
 
     window.setLabBPM = function (bpm) {
@@ -7638,6 +7669,70 @@ window.setLabSpeedPct = function (val, opts) {
       // Pre-stage lobby: landing on Ruvi Lab opens the Song Library first (Esc / B / Play dismisses it).
       if (appState.activeTab === 'ruvikyu') openSongLibrary();
     });
+
+    /* =====================================================================
+       v4.5 MOBILE TRANSPORT MENU + SECTION SWIPE GESTURES
+       ===================================================================== */
+    window.toggleDawPracticeMenu = function () {
+      const zone = document.getElementById('dawZoneC');
+      const btn = document.getElementById('dawPracticeToggle');
+      if (!zone || !btn) return;
+      const open = zone.classList.toggle('daw-open');
+      btn.setAttribute('aria-expanded', String(open));
+    };
+
+    function closeDawPracticeMenu() {
+      const zone = document.getElementById('dawZoneC');
+      const btn = document.getElementById('dawPracticeToggle');
+      if (!zone || !zone.classList.contains('daw-open')) return;
+      zone.classList.remove('daw-open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('pointerdown', function (e) {
+      const zone = document.getElementById('dawZoneC');
+      const btn = document.getElementById('dawPracticeToggle');
+      if (!zone || !zone.classList.contains('daw-open')) return;
+      if (!zone.contains(e.target) && (!btn || !btn.contains(e.target))) closeDawPracticeMenu();
+    }, true);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDawPracticeMenu();
+    });
+
+    // Swipe left/right on the DAW transport bar cycles the practice section filter.
+    (function () {
+      const bar = document.getElementById('dawTransportBar');
+      if (!bar) return;
+      let startX = 0, startY = 0, tracking = false;
+      bar.addEventListener('touchstart', function (e) {
+        const t = e.target;
+        if (t && t.closest && t.closest('button,select,input,label,a,[role="button"]')) { tracking = false; return; }
+        tracking = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      bar.addEventListener('touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        cycleLabSection(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      function cycleLabSection(dir) {
+        const sel = document.getElementById('labSectionSelect');
+        if (!sel || sel.options.length <= 1) return; // only "All Sections" — nothing to cycle
+        const values = Array.prototype.map.call(sel.options, function (o) { return o.value; });
+        let idx = values.indexOf(sel.value);
+        if (idx < 0) idx = 0;
+        idx = (idx + dir + values.length) % values.length;
+        sel.value = values[idx];
+        if (typeof setLabSectionFilter === 'function') setLabSectionFilter(sel.value);
+        if (typeof showToast === 'function') showToast('Section: ' + sel.options[idx].textContent, 'cyan');
+      }
+    })();
   </script>
 </body>
 </html>
