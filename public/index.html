@@ -155,7 +155,7 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
-<body class="bg-obsidian bg-cyber-grid h-[100dvh] w-[100vw] overflow-hidden flex flex-col selection:bg-neonMagenta selection:text-white">
+<body class="bg-obsidian bg-cyber-grid h-[100dvh] w-full overflow-hidden flex flex-col selection:bg-neonMagenta selection:text-white">
 
   <!-- HIDDEN HTML5 AUDIO ELEMENT FOR MICROSOFT EDGE MEDIASTREAM BRIDGE -->
   <audio id="edgeAudioBridge" autoplay playsinline class="hidden"></audio>
@@ -163,8 +163,13 @@
   <!-- HIDDEN TEXTAREA FOR CLIPBOARD COPY -->
   <textarea id="hiddenClipboardArea" class="fixed -top-96 left-0 opacity-0 pointer-events-none"></textarea>
 
+  <!-- Skip to main content (keyboard accessibility) -->
+  <a href="#mainContent" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-neonCyan focus:text-obsidian focus:rounded-lg focus:font-bold focus:text-sm">
+    Skip to main content
+  </a>
+
   <!-- CUSTOM TOAST NOTIFICATION STACK -->
-  <div id="toastContainer" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-1.5 max-w-[92vw] sm:max-w-md pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-1.5 max-w-[92vw] sm:max-w-md pointer-events-none" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ===================================================================== -->
   <!-- HEADER: TWO-ROW STRUCTURE â€” BRAND ROW + ACTION TOOLBAR          -->
@@ -204,19 +209,19 @@
 
       <!-- Center: 5 Main Workspace Mode Tabs (Desktop only) -->
       <nav class="hidden lg:flex items-center gap-0.5 bg-panelBg border border-panelBorder rounded-lg p-0.5 shrink-0 mx-auto" role="tablist" aria-label="Main workspace">
-        <button onclick="switchMainTab('ruvikyu')" data-tab="ruvikyu" role="tab" aria-selected="true" class="main-tab-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-neonMagenta text-white flex items-center gap-1.5 transition">
+        <button onclick="switchMainTab('ruvikyu')" data-tab="ruvikyu" role="tab" aria-selected="true" class="main-tab-btn px-2.5 py-1 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-neonMagenta text-white flex items-center gap-1.5 transition">
           <i class="fa-solid fa-gamepad" aria-hidden="true"></i> Ruvi Lab
         </button>
-        <button onclick="switchMainTab('roadmap')" data-tab="roadmap" role="tab" aria-selected="false" class="main-tab-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+        <button onclick="switchMainTab('roadmap')" data-tab="roadmap" role="tab" aria-selected="false" class="main-tab-btn px-2.5 py-1 rounded-md text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition">
           <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Roadmap
         </button>
-        <button onclick="switchMainTab('workbook')" data-tab="workbook" role="tab" aria-selected="false" class="main-tab-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+        <button onclick="switchMainTab('workbook')" data-tab="workbook" role="tab" aria-selected="false" class="main-tab-btn px-2.5 py-1 rounded-md text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition">
           <i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i> Workbook
         </button>
-        <button onclick="switchMainTab('videos')" data-tab="videos" role="tab" aria-selected="false" class="main-tab-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+        <button onclick="switchMainTab('videos')" data-tab="videos" role="tab" aria-selected="false" class="main-tab-btn px-2.5 py-1 rounded-md text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition">
           <i class="fa-solid fa-film" aria-hidden="true"></i> Videos
         </button>
-        <button onclick="switchMainTab('sync')" data-tab="sync" role="tab" aria-selected="false" class="main-tab-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+        <button onclick="switchMainTab('sync')" data-tab="sync" role="tab" aria-selected="false" class="main-tab-btn px-2.5 py-1 rounded-md text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition">
           <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Cloud Sync
         </button>
       </nav>
@@ -224,14 +229,14 @@
       <!-- Right: Secondary actions -->
       <div class="flex items-center gap-1.5 shrink-0 ml-auto lg:ml-0">
         <!-- AI Studio button -->
-        <button onclick="toggleRightCabinet('gemini')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 hover:from-fuchsia-500 hover:to-cyan-400 text-white font-mono text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-purple-500/30 border border-white/20 active:scale-95 transition" title="AI Tab Studio: MP3 + YouTube link â†’ metadata â†’ any AI model â†’ importable chart" aria-label="Open AI Tab Studio">
+        <button onclick="toggleRightCabinet('gemini')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 hover:from-fuchsia-500 hover:to-cyan-400 text-white font-mono text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-purple-500/30 border border-white/20 active:scale-95 transition" title="AI Tab Studio: MP3 + YouTube link â†’ metadata â†’ any AI model â†’ importable chart" aria-label="Open AI Tab Studio">
           <i class="fa-solid fa-wand-magic-sparkles text-amber-200" aria-hidden="true"></i>
           <span>AI Studio</span>
           <span class="hidden xl:inline text-xs bg-obsidian/50 px-1.5 py-0.5 rounded text-neonCyan">MP3â†’TAB</span>
         </button>
 
         <!-- Import/Export button -->
-        <button onclick="toggleRightCabinet('importer')" class="px-2.5 py-1.5 rounded-lg bg-panelSurface hover:bg-slate-800 border border-neonCyan/40 text-neonCyan font-mono text-[11px] font-extrabold flex items-center gap-1 active:scale-95 transition" title="Import a RuviSong JSON reply from any AI model" aria-label="Import / Export">
+        <button onclick="toggleRightCabinet('importer')" class="px-2.5 py-1.5 rounded-lg bg-panelSurface hover:bg-slate-800 border border-neonCyan/40 text-neonCyan font-mono text-xs font-extrabold flex items-center gap-1 active:scale-95 transition" title="Import a RuviSong JSON reply from any AI model" aria-label="Import / Export">
           <i class="fa-solid fa-file-import" aria-hidden="true"></i>
           <span class="hidden sm:inline">Import / Export</span>
         </button>
@@ -246,12 +251,12 @@
         </div>
 
         <!-- Sound check (desktop only) -->
-        <button onclick="testAndResetAudioEngine()" class="hidden sm:flex px-2 py-1.5 rounded-lg bg-neonCyan hover:bg-cyan-300 text-obsidian font-mono text-[11px] font-extrabold items-center gap-1 active:scale-95 transition" title="Test or Reset Microsoft Edge Audio" aria-label="Test audio engine">
+        <button onclick="testAndResetAudioEngine()" class="hidden sm:flex px-2 py-1.5 rounded-lg bg-neonCyan hover:bg-cyan-300 text-obsidian font-mono text-xs font-extrabold items-center gap-1 active:scale-95 transition" title="Test or Reset Microsoft Edge Audio" aria-label="Test audio engine">
           <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
         </button>
 
         <!-- Settings popover (desktop only) -->
-        <button onclick="toggleSettingsDrawer()" id="settingsDrawerBtn" class="hidden sm:flex px-2.5 py-1.5 rounded-lg bg-panelSurface hover:bg-slate-800 border border-panelBorder text-slate-200 font-mono text-[11px] font-bold items-center gap-1 active:scale-95 transition" aria-label="Audio and pace settings">
+        <button onclick="toggleSettingsDrawer()" id="settingsDrawerBtn" class="hidden sm:flex px-2.5 py-1.5 rounded-lg bg-panelSurface hover:bg-slate-800 border border-panelBorder text-slate-200 font-mono text-xs font-bold items-center gap-1 active:scale-95 transition" aria-label="Audio and pace settings">
           <span id="audioStateDot" class="w-2 h-2 rounded-full bg-neonAmber animate-pulse"></span>
           <i class="fa-solid fa-sliders text-neonMagenta" aria-hidden="true"></i>
           <i id="settingsDrawerChevron" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform" aria-hidden="true"></i>
@@ -325,7 +330,7 @@
   <!-- ===================================================================== -->
   <!-- 2. MAIN ZERO-SCROLL WORKSPACE SHELL (`flex-1 min-h-0 relative flex`)  -->
   <!-- ===================================================================== -->
-  <div class="flex-1 min-h-0 w-full relative flex overflow-hidden">
+  <div id="mainContent" class="flex-1 min-h-0 w-full relative flex overflow-hidden" role="main">
 
     <!-- =================================================================== -->
     <!-- LEFT TOOL RAIL â€” icon buttons with accessible tooltips         -->
@@ -452,7 +457,7 @@
               <button onclick="loadStrumPreset('cutting16')" id="presetBtn-cutting16" class="strum-preset-btn px-2 py-1 rounded bg-panelBg border border-panelBorder text-xs font-mono font-bold text-slate-300 text-left truncate">P4: X-Mute Cut</button>
             </div>
             <div id="strumSlotsContainer" class="grid grid-cols-4 gap-1.5"></div>
-            <div id="strumCoachingTip" class="text-[11px] text-slate-300 bg-panelBg p-2 rounded-lg border border-panelBorder leading-snug"></div>
+            <div id="strumCoachingTip" class="text-xs text-slate-300 bg-panelBg p-2 rounded-lg border border-panelBorder leading-snug"></div>
           </div>
 
           <div class="bg-obsidian border border-panelBorder rounded-xl p-3 space-y-2.5">
@@ -487,10 +492,10 @@
           <div class="bg-obsidian border border-panelBorder rounded-xl p-3 space-y-2">
             <label for="instrumentSoundQuality" class="font-mono text-xs uppercase text-neonCyan font-bold block">Instrument sounds</label>
             <select id="instrumentSoundQuality" style="background:#101522;color:#e2e8f0;color-scheme:dark" data-sound-quality onchange="setInstrumentSoundQuality(this.value)" class="w-full bg-panel border border-panelBorder rounded-lg p-2 text-xs text-slate-200"><option value="sampled">Sampled instruments Â· recommended</option><option value="basic">Basic synth Â· instant</option></select>
-            <p class="text-[11px] text-neonCyan">Balanced levels Â· main 100% / band 85%</p><p data-sound-status role="status" class="text-[11px] text-slate-400">Sampled instruments Â· ready to load</p>
+            <p class="text-xs text-neonCyan">Balanced levels Â· main 100% / band 85%</p><p data-sound-status role="status" class="text-xs text-slate-400">Sampled instruments Â· ready to load</p>
             <button class="score-button primary" onclick="resetBalancedMix()">Balance mix Â· 100% / 85%</button>
             <button id="soundLoadBtn" data-sound-prepare class="score-button" onclick="loadInstrumentSounds()">Prepare sounds</button>
-            <label for="instrumentRoom" class="flex items-center justify-between text-[11px] text-slate-300">Room ambience <output id="instrumentRoomValue">12%</output></label>
+            <label for="instrumentRoom" class="flex items-center justify-between text-xs text-slate-300">Room ambience <output id="instrumentRoomValue">12%</output></label>
             <input id="instrumentRoom" type="range" min="0" max="35" value="12" oninput="setInstrumentRoom(this.value)" class="w-full accent-cyan-400">
             <p class="text-xs text-slate-500">First use downloads 14 MB, then caches on this device. <a class="text-neonCyan underline" href="sounds/FluidR3Mono-LICENSE.md" target="_blank" rel="noopener">FluidR3Mono Â· MIT licence</a></p>
           </div>
@@ -498,7 +503,7 @@
           <div id="legacyBandMixer" class="bg-obsidian border border-panelBorder rounded-xl p-3 space-y-3">
             <div>
               <span class="font-mono text-xs uppercase text-neonEmerald font-bold block">4-TRACK SAMPLED BAND ENGINE</span>
-              <p class="text-[11px] text-slate-400 mt-0.5">
+              <p class="text-xs text-slate-400 mt-0.5">
                 In <strong class="text-neonCyan">ðŸŽ¹ MIDI MODE</strong>, Ruvi Lab plays sampled Lead Guitar, Rhythm Chords, Fingered Bass, and Acoustic Drums simultaneously. Mute Lead if you want to play the solo yourself over the backing band!
               </p>
             </div>
@@ -559,7 +564,7 @@
 
           <!-- 1. Song Library Button + Quick Song Selector Dropdown + Best Rank -->
           <div class="flex items-center gap-2 min-w-[200px] sm:min-w-[260px] flex-1 max-w-md">
-            <button onclick="toggleSongLibrary()" id="labSongsBtn" class="px-2.5 py-1.5 rounded-lg bg-neonCyan/15 hover:bg-neonCyan/25 border border-neonCyan/50 text-neonCyan font-mono text-[11px] font-black uppercase flex items-center gap-1 shrink-0 active:scale-95 transition" title="Open the Song Library, search engine &amp; remover (B)">
+            <button onclick="toggleSongLibrary()" id="labSongsBtn" class="px-2.5 py-1.5 rounded-lg bg-neonCyan/15 hover:bg-neonCyan/25 border border-neonCyan/50 text-neonCyan font-mono text-xs font-black uppercase flex items-center gap-1 shrink-0 active:scale-95 transition" title="Open the Song Library, search engine &amp; remover (B)">
               <i class="fa-solid fa-magnifying-glass"></i> <span>Songs</span>
             </button>
             <select id="labSongSelect" onchange="selectLabSong(this.value)" class="w-full min-w-0 bg-obsidian text-white font-mono text-xs font-bold px-2 py-1.5 rounded-lg border border-panelBorder focus:border-neonCyan focus:outline-none"></select>
@@ -568,37 +573,37 @@
 
           <!-- 2. SONGSTERR AUDIO ENGINE SWITCHER: ðŸŽ¹ MIDI MODE (Full Band) vs ðŸŽµ MUSIC MODE (YT Sync) -->
           <div class="inline-flex rounded-lg bg-obsidian p-0.5 border border-panelBorder shrink-0" title="Switch between Full-Band MIDI Synthesizer and Synced YouTube Original Audio">
-            <button onclick="setLabAudioMode('midi')" id="labAudioModeBtn-midi" class="px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase bg-neonCyan text-obsidian flex items-center gap-1 transition">
+            <button onclick="setLabAudioMode('midi')" id="labAudioModeBtn-midi" class="px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase bg-neonCyan text-obsidian flex items-center gap-1 transition">
               <i class="fa-solid fa-sliders"></i> ðŸŽ¹ MIDI Band
             </button>
-            <button onclick="setLabAudioMode('music')" id="labAudioModeBtn-music" class="px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition">
+            <button onclick="setLabAudioMode('music')" id="labAudioModeBtn-music" class="px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition">
               <i class="fa-brands fa-youtube text-neonMagenta"></i> ðŸŽµ Music (YT Sync)
             </button>
           </div>
 
           <!-- 3. GAMEPLAY MODE SWITCHER: ðŸ•¹ï¸ Game Mode (Lifespan) vs ðŸ›¡ï¸ Practice Mode -->
           <div class="inline-flex rounded-lg bg-obsidian p-0.5 border border-panelBorder shrink-0">
-            <button onclick="setLabPlayMode('game')" id="labModeBtn-game" class="px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase bg-neonMagenta text-white flex items-center gap-1 transition">
+            <button onclick="setLabPlayMode('game')" id="labModeBtn-game" class="px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase bg-neonMagenta text-white flex items-center gap-1 transition">
               <i class="fa-solid fa-heart-pulse"></i> Game
             </button>
-            <button onclick="setLabPlayMode('practice')" id="labModeBtn-practice" class="px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition">
+            <button onclick="setLabPlayMode('practice')" id="labModeBtn-practice" class="px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition">
               <i class="fa-solid fa-shield-halved"></i> Practice
             </button>
           </div>
 
           <!-- 4. Guitar Input Enable + Hardware Preset + Judge Leniency -->
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="toggleLabMicInput()" id="labMicToggleBtn" class="px-2.5 py-1.5 rounded-lg bg-neonEmerald hover:bg-emerald-400 text-obsidian font-mono text-[11px] font-black uppercase flex items-center gap-1 shadow-sm active:scale-95 transition">
+            <button onclick="toggleLabMicInput()" id="labMicToggleBtn" class="px-2.5 py-1.5 rounded-lg bg-neonEmerald hover:bg-emerald-400 text-obsidian font-mono text-xs font-black uppercase flex items-center gap-1 shadow-sm active:scale-95 transition">
               <i id="labMicToggleIcon" class="fa-solid fa-microphone"></i>
               <span id="labMicToggleText">Enable Guitar In</span>
             </button>
 
-            <select id="labInputPresetSelect" onchange="setLabInputPreset(this.value)" class="bg-obsidian text-neonEmerald font-mono text-[11px] font-bold px-2 py-1.5 rounded-lg border border-panelBorder hidden sm:block" title="Guitar Input Hardware Preset">
+            <select id="labInputPresetSelect" onchange="setLabInputPreset(this.value)" class="bg-obsidian text-neonEmerald font-mono text-xs font-bold px-2 py-1.5 rounded-lg border border-panelBorder hidden sm:block" title="Guitar Input Hardware Preset">
               <option value="aux">ðŸ”Œ PC Aux-In</option>
               <option value="mic">ðŸŽ§ Amp + Mic</option>
             </select>
 
-            <select id="labLeniencySelect" onchange="setLabLeniency(this.value)" class="bg-obsidian text-neonAmber font-mono text-[11px] font-bold px-2 py-1.5 rounded-lg border border-panelBorder" title="Pitch & Timing Judge Leniency">
+            <select id="labLeniencySelect" onchange="setLabLeniency(this.value)" class="bg-obsidian text-neonAmber font-mono text-xs font-bold px-2 py-1.5 rounded-lg border border-panelBorder" title="Pitch & Timing Judge Leniency">
               <option value="chill">ðŸŒ± Chill (Â±2st)</option>
               <option value="standard">âš–ï¸ Standard (Â±1st)</option>
               <option value="strict">ðŸ”¥ Strict (Â±65ms)</option>
@@ -611,7 +616,7 @@
             <div class="flex items-center gap-1.5 bg-obsidian border border-panelBorder rounded-lg px-2 py-1">
               <span class="font-mono text-xs text-slate-400">SPD:</span>
               <input id="labSpeedSlider" type="range" min="25" max="125" step="5" value="75" oninput="setLabSpeedPct(this.value)" class="w-16 sm:w-20 accent-neonMagenta cursor-pointer" />
-              <span id="labSpeedPctLabel" class="font-mono text-[11px] font-black text-white">75%</span>
+              <span id="labSpeedPctLabel" class="font-mono text-xs font-black text-white">75%</span>
               <span id="labEffectiveBpmLabel" class="font-mono text-xs text-neonAmber font-bold hidden md:inline">(137)</span>
             </div>
 
@@ -673,9 +678,9 @@
             <!-- Search Bar + Filter Chips + Sort -->
             <div class="shrink-0 px-3 py-2 border-b border-panelBorder flex flex-wrap items-center gap-2">
               <div class="relative flex-1 min-w-[180px]">
-                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-500 pointer-events-none"></i>
+                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-500 pointer-events-none"></i>
                 <input id="songLibrarySearchInput" type="text" autocomplete="off" spellcheck="false" placeholder="Search title, artist, anime, key or BPMâ€¦" oninput="setSongLibraryQuery(this.value)" onkeydown="handleSongLibrarySearchKey(event)" class="w-full bg-panelBg text-white font-mono text-xs font-bold pl-8 pr-8 py-2 rounded-lg border border-panelBorder focus:border-neonCyan focus:outline-none placeholder:text-slate-600" />
-                <button onclick="clearSongLibrarySearch()" class="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 rounded text-slate-500 hover:text-white text-[11px]" title="Clear search">
+                <button onclick="clearSongLibrarySearch()" class="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 rounded text-slate-500 hover:text-white text-xs" title="Clear search">
                   <i class="fa-solid fa-xmark"></i>
                 </button>
               </div>
@@ -685,7 +690,7 @@
                 <button onclick="setSongLibraryFilter('official')" id="songLibraryChip-official" class="px-2.5 py-1 rounded-lg font-mono text-xs font-black uppercase text-slate-400 hover:text-white bg-panelBg border border-panelBorder transition shrink-0">ðŸ”¥ Official</button>
                 <button onclick="setSongLibraryFilter('yt')" id="songLibraryChip-yt" class="px-2.5 py-1 rounded-lg font-mono text-xs font-black uppercase text-slate-400 hover:text-white bg-panelBg border border-panelBorder transition shrink-0">ðŸŽµ YT Sync</button>
               </div>
-              <select id="songLibrarySortSelect" onchange="setSongLibrarySort(this.value)" class="bg-panelBg text-neonCyan font-mono text-[11px] font-bold px-2 py-1.5 rounded-lg border border-panelBorder" title="Sort the library">
+              <select id="songLibrarySortSelect" onchange="setSongLibrarySort(this.value)" class="bg-panelBg text-neonCyan font-mono text-xs font-bold px-2 py-1.5 rounded-lg border border-panelBorder" title="Sort the library">
                 <option value="newest">Newest added</option>
                 <option value="title">Title Aâ†’Z</option>
                 <option value="bpmAsc">BPM slowâ†’fast</option>
@@ -851,7 +856,7 @@
               <button onclick="restartLabSong()" class="px-2.5 py-1.5 rounded-xl bg-panelBg hover:bg-slate-800 border border-panelBorder text-slate-200 font-mono text-xs font-bold active:scale-95 transition" title="Restart from Beat 0">
                 <i class="fa-solid fa-backward-step text-neonCyan"></i>
               </button>
-              <button onclick="triggerManualTestHit()" class="px-2.5 py-1.5 rounded-xl bg-panelBg hover:bg-slate-800 border border-neonAmber/40 text-neonAmber font-mono text-[11px] font-bold active:scale-95 transition" title="Test Hit (Spacebar or Keys 1-6)">
+              <button onclick="triggerManualTestHit()" class="px-2.5 py-1.5 rounded-xl bg-panelBg hover:bg-slate-800 border border-neonAmber/40 text-neonAmber font-mono text-xs font-bold active:scale-95 transition" title="Test Hit (Spacebar or Keys 1-6)">
                 <i class="fa-solid fa-bolt"></i> <span class="hidden sm:inline">Hit (Space)</span>
               </button>
             </div>
@@ -864,7 +869,7 @@
 
             <!-- Section Selector + Wait-for-Note + Reference Tab Drawer Button -->
             <div class="flex items-center gap-1.5">
-              <select id="labSectionSelect" onchange="setLabSectionFilter(this.value)" class="bg-panelBg text-neonCyan font-mono text-[11px] font-bold px-2 py-1.5 rounded-xl border border-panelBorder">
+              <select id="labSectionSelect" onchange="setLabSectionFilter(this.value)" class="bg-panelBg text-neonCyan font-mono text-xs font-bold px-2 py-1.5 rounded-xl border border-panelBorder">
                 <option value="all">All Sections</option>
               </select>
 
@@ -878,11 +883,11 @@
                 <span>Loop</span>
               </label>
 
-              <button onclick="openFullScore(false)" class="px-2.5 py-1.5 rounded-xl bg-neonAmber/15 hover:bg-neonAmber/25 border border-neonAmber/50 text-neonAmber font-mono text-[11px] font-bold flex items-center gap-1" title="Open the full song tablature score">
+              <button onclick="openFullScore(false)" class="px-2.5 py-1.5 rounded-xl bg-neonAmber/15 hover:bg-neonAmber/25 border border-neonAmber/50 text-neonAmber font-mono text-xs font-bold flex items-center gap-1" title="Open the full song tablature score">
                 <i class="fa-solid fa-scroll"></i> <span>Tabs</span>
               </button>
 
-              <button onclick="toggleSongLibrary()" class="px-2.5 py-1.5 rounded-xl bg-neonCyan/15 hover:bg-neonCyan/25 border border-neonCyan/50 text-neonCyan font-mono text-[11px] font-bold flex items-center gap-1" title="Song Library &amp; Search (B)">
+              <button onclick="toggleSongLibrary()" class="px-2.5 py-1.5 rounded-xl bg-neonCyan/15 hover:bg-neonCyan/25 border border-neonCyan/50 text-neonCyan font-mono text-xs font-bold flex items-center gap-1" title="Song Library &amp; Search (B)">
                 <i class="fa-solid fa-compact-disc"></i> <span class="hidden sm:inline">Songs</span>
               </button>
             </div>
@@ -973,7 +978,7 @@
           <div class="bg-panelBg border border-panelBorder rounded-2xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-black text-white">Portable Base64 State Snapshot</h3>
-              <button onclick="exportStateString()" class="px-2.5 py-1 rounded bg-neonAmber/20 border border-neonAmber/50 text-neonAmber font-mono text-[11px] font-bold">Generate &amp; Copy</button>
+              <button onclick="exportStateString()" class="px-2.5 py-1 rounded bg-neonAmber/20 border border-neonAmber/50 text-neonAmber font-mono text-xs font-bold">Generate &amp; Copy</button>
             </div>
             <textarea id="stateBackupBox" rows="3" placeholder="Snapshot code..." class="w-full bg-obsidian border border-panelBorder rounded-xl p-2 font-mono text-xs text-slate-300"></textarea>
             <div class="grid grid-cols-2 gap-2">
@@ -1009,7 +1014,7 @@
           </div>
           <p id="labStaticCoachingText" class="text-xs text-slate-300 bg-obsidian border-l-4 border-neonCyan p-2.5 rounded-r-xl leading-relaxed"></p>
           <div class="bg-obsidian border border-panelBorder rounded-xl p-3 overflow-x-auto">
-            <pre id="labStaticAsciiTab" class="font-mono text-[11px] text-neonAmber leading-relaxed"></pre>
+            <pre id="labStaticAsciiTab" class="font-mono text-xs text-neonAmber leading-relaxed"></pre>
           </div>
         </div>
 
@@ -1028,7 +1033,7 @@
               <li id="aiStep-3" class="px-1.5 py-1 rounded-lg bg-panelBg border border-panelBorder text-slate-500 text-center truncate">3 Hand off</li>
               <li id="aiStep-4" class="px-1.5 py-1 rounded-lg bg-panelBg border border-panelBorder text-slate-500 text-center truncate">4 Import</li>
             </ol>
-            <p class="text-[11px] text-slate-300 leading-relaxed">
+            <p class="text-xs text-slate-300 leading-relaxed">
               Works with any model â€” Gemini, ChatGPT or Claude. What you copy carries the complete <strong class="text-white">RuviSong v4 spec</strong> plus what the DSP measured in your file (tempo, key, beat-0 anchor, energy map), so the model can transcribe the official recording straight into an importable chart.
             </p>
           </div>
@@ -1065,7 +1070,7 @@
 
             <label id="geminiDropZone" ondragover="handleGeminiAudioDragOver(event)" ondragleave="handleGeminiAudioDragLeave(event)" ondrop="handleGeminiAudioDrop(event)" class="block border-2 border-dashed border-panelBorder hover:border-neonCyan/60 rounded-xl p-3 text-center cursor-pointer transition">
               <input id="geminiMp3FileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" onchange="handleGeminiFileSelect(this)" class="hidden" />
-              <div class="font-mono text-[11px] text-slate-300"><i class="fa-solid fa-file-audio text-neonCyan mr-1"></i> Drop an MP3 / WAV here or <span class="text-neonCyan underline">browse</span></div>
+              <div class="font-mono text-xs text-slate-300"><i class="fa-solid fa-file-audio text-neonCyan mr-1"></i> Drop an MP3 / WAV here or <span class="text-neonCyan underline">browse</span></div>
               <div class="font-mono text-xs text-slate-500 mt-0.5">Decoded and analyzed in this browser only â€” nothing is uploaded.</div>
             </label>
 
@@ -1166,14 +1171,14 @@
 
         <!-- RIGHT CABINET PANEL 3: ðŸ“¥ RUVISONG v4 IMPORTER (TOLERANT PASTE Â· LIVE VALIDATION Â· PREVIEW) -->
         <div id="rightPanel-importer" class="right-cabinet-panel hidden space-y-3">
-          <div class="bg-obsidian border border-panelBorder rounded-xl p-3 mb-3 space-y-2"><label for="importSoundQuality" class="text-xs text-neonCyan font-mono">Instrument sounds</label><select id="importSoundQuality" style="background:#101522;color:#e2e8f0;color-scheme:dark" data-sound-quality onchange="setInstrumentSoundQuality(this.value)" class="w-full bg-panel border border-panelBorder rounded-lg p-2 text-xs"><option value="sampled">Sampled instruments Â· recommended</option><option value="basic">Basic synth Â· instant</option></select><p data-sound-status role="status" class="text-[11px] text-slate-400">Sampled instruments Â· ready to load</p><button data-sound-prepare class="score-button" onclick="loadInstrumentSounds()">Prepare sounds</button><p class="text-xs text-slate-500">14 MB once, cached on this device. Room ambience and credits in Mixer.</p></div>
+          <div class="bg-obsidian border border-panelBorder rounded-xl p-3 mb-3 space-y-2"><label for="importSoundQuality" class="text-xs text-neonCyan font-mono">Instrument sounds</label><select id="importSoundQuality" style="background:#101522;color:#e2e8f0;color-scheme:dark" data-sound-quality onchange="setInstrumentSoundQuality(this.value)" class="w-full bg-panel border border-panelBorder rounded-lg p-2 text-xs"><option value="sampled">Sampled instruments Â· recommended</option><option value="basic">Basic synth Â· instant</option></select><p data-sound-status role="status" class="text-xs text-slate-400">Sampled instruments Â· ready to load</p><button data-sound-prepare class="score-button" onclick="loadInstrumentSounds()">Prepare sounds</button><p class="text-xs text-slate-500">14 MB once, cached on this device. Room ambience and credits in Mixer.</p></div>
           <div class="bg-obsidian border border-neonCyan/40 rounded-xl p-3 space-y-2.5">
-            <div class="font-mono text-[11px] text-neonCyan font-black uppercase">MIDI + GUITAR PRO</div>
+            <div class="font-mono text-xs text-neonCyan font-black uppercase">MIDI + GUITAR PRO</div>
             <p class="score-muted">Import .mid / .midi or Guitar Pro (.gp, .gpx, .gp3â€“5). Choose your playable part; keep the rest as backing. GP frets, slides, legato and bends are preserved.</p>
             <label class="score-button primary inline-block cursor-pointer">+ Open MIDI / Guitar Pro<input id="midiFileInput" type="file" accept=".mid,.midi,.gp,.gpx,.gp3,.gp4,.gp5,audio/midi,audio/x-midi" onchange="handleMidiFile(this)" class="hidden"></label>
-            <div id="midiImportPreview" class="space-y-2 font-mono text-[11px] text-slate-300" aria-live="polite"></div>
+            <div id="midiImportPreview" class="space-y-2 font-mono text-xs text-slate-300" aria-live="polite"></div>
           </div>
-          <details class="bg-obsidian border border-panelBorder rounded-xl p-3"><summary class="font-mono text-[11px] text-neonAmber cursor-pointer font-bold">INSTRUMENT MIXER Â· CURRENT SONG</summary><div id="midiArrangementMixer" class="mt-2"></div></details>
+          <details class="bg-obsidian border border-panelBorder rounded-xl p-3"><summary class="font-mono text-xs text-neonAmber cursor-pointer font-bold">INSTRUMENT MIXER Â· CURRENT SONG</summary><div id="midiArrangementMixer" class="mt-2"></div></details>
           <div class="score-actions"><button class="score-button" onclick="downloadCurrentChart()">Export current JSON</button><button class="score-button" onclick="downloadCurrentMidi()">Export MIDI</button><button class="score-button" onclick="openFullScore(true)">Edit current chart</button><button class="score-button" onclick="downloadFullTab()">Export full tab</button></div>
 
 
@@ -1192,7 +1197,7 @@
               </div>
             </div>
 
-            <textarea id="songJsonImportTextarea" rows="7" spellcheck="false" oninput="onImportTextChanged()" ondragover="handleImportDragOver(event)" ondrop="handleImportDrop(event)" placeholder="Paste the whole reply â€” prose around it and ```json fences are stripped automatically. One song or an array of songs both work. You can also drop a MIDI, Guitar Pro or JSON file here." class="w-full bg-panelBg border border-panelBorder rounded-xl p-2.5 font-mono text-[11px] text-neonCyan focus:outline-none focus:border-neonCyan transition"></textarea>
+            <textarea id="songJsonImportTextarea" rows="7" spellcheck="false" oninput="onImportTextChanged()" ondragover="handleImportDragOver(event)" ondrop="handleImportDrop(event)" placeholder="Paste the whole reply â€” prose around it and ```json fences are stripped automatically. One song or an array of songs both work. You can also drop a MIDI, Guitar Pro or JSON file here." class="w-full bg-panelBg border border-panelBorder rounded-xl p-2.5 font-mono text-xs text-neonCyan focus:outline-none focus:border-neonCyan transition"></textarea>
 
             <div id="importPreviewContainer" class="space-y-1.5"></div>
 
@@ -1291,7 +1296,7 @@
   <!-- ===================================================================== -->
   <nav
     class="lg:hidden shrink-0 bg-obsidian/98 backdrop-blur-xl border-t border-panelBorder z-40"
-    style="padding-bottom: env(safe-area-inset-bottom;"
+    style="padding-bottom: env(safe-area-inset-bottom);"
     role="navigation"
     aria-label="Main navigation"
   >
@@ -2661,7 +2666,7 @@ E|--0---0---0---0-------------------------------|--x---x---x---x---x---x---x---x
           <div class="col-span-full flex flex-col items-center justify-center text-center py-10 gap-2">
             <i class="fa-solid fa-magnifying-glass text-3xl text-slate-700"></i>
             <div class="font-mono text-xs text-slate-400">No charts match that search or filter.</div>
-            <button onclick="clearSongLibrarySearch()" class="px-3 py-1.5 rounded-lg bg-panelBg border border-neonCyan/40 text-neonCyan font-mono text-[11px] font-bold">
+            <button onclick="clearSongLibrarySearch()" class="px-3 py-1.5 rounded-lg bg-panelBg border border-neonCyan/40 text-neonCyan font-mono text-xs font-bold">
               Clear search
             </button>
           </div>`;
@@ -3487,8 +3492,8 @@ E|---------------------------------|`
         const btn = document.getElementById(`presetBtn-${key}`);
         if (btn) {
           btn.className = key === appState.activePatternKey
-            ? "strum-preset-btn px-2.5 py-1.5 rounded-lg bg-neonCyan/15 border border-neonCyan text-[11px] font-mono font-bold text-neonCyan transition truncate text-left"
-            : "strum-preset-btn px-2.5 py-1.5 rounded-lg bg-obsidian border border-panelBorder text-[11px] font-mono font-bold text-slate-300 hover:text-white transition truncate text-left";
+            ? "strum-preset-btn px-2.5 py-1.5 rounded-lg bg-neonCyan/15 border border-neonCyan text-xs font-mono font-bold text-neonCyan transition truncate text-left"
+            : "strum-preset-btn px-2.5 py-1.5 rounded-lg bg-obsidian border border-panelBorder text-xs font-mono font-bold text-slate-300 hover:text-white transition truncate text-left";
         }
       });
 
@@ -3613,9 +3618,11 @@ E|---------------------------------|`
 
       document.querySelectorAll('.main-tab-btn').forEach(btn => {
         if (btn.dataset.tab === targetTab) {
-          btn.className = "main-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider bg-neonMagenta text-white flex items-center gap-1.5 transition shadow-sm shadow-neonMagenta/30";
+          btn.className = "main-tab-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-neonMagenta text-white flex items-center gap-1.5 transition shadow-sm shadow-neonMagenta/30";
+          btn.setAttribute('aria-selected', 'true');
         } else {
-          btn.className = "main-tab-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition";
+          btn.className = "main-tab-btn px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-slate-400 hover:text-white flex items-center gap-1.5 transition";
+          btn.setAttribute('aria-selected', 'false');
         }
       });
 
@@ -3623,9 +3630,11 @@ E|---------------------------------|`
         if (btn.dataset.tab === targetTab) {
           btn.classList.add('text-neonMagenta');
           btn.classList.remove('text-slate-400');
+          btn.setAttribute('aria-current', 'page');
         } else {
           btn.classList.remove('text-neonMagenta');
           btn.classList.add('text-slate-400');
+          btn.removeAttribute('aria-current');
         }
       });
 
@@ -3695,7 +3704,7 @@ E|---------------------------------|`
         return `
           <div class="bg-panelBg border border-panelBorder rounded-2xl p-4 sm:p-5 space-y-4">
             <div>
-              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded ${season.color === 'neonCyan' ? 'bg-neonCyan/15 text-neonCyan border border-neonCyan/30' : 'bg-neonMagenta/15 text-neonMagenta border border-neonMagenta/30'} inline-block">${escapeHtml(season.badge)}</span>
+              <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded ${season.color === 'neonCyan' ? 'bg-neonCyan/15 text-neonCyan border border-neonCyan/30' : 'bg-neonMagenta/15 text-neonMagenta border border-neonMagenta/30'} inline-block">${escapeHtml(season.badge)}</span>
               <h3 class="text-base sm:text-lg font-black text-white mt-2">${escapeHtml(season.title)}</h3>
               <p class="text-xs text-slate-400 mt-1">${escapeHtml(season.subtitle)}</p>
             </div>
@@ -3779,10 +3788,10 @@ E|---------------------------------|`
             </p>
 
             <div class="bg-obsidian border border-panelBorder rounded-xl p-3.5 overflow-x-auto tab-scroll">
-              <pre class="font-mono text-[11px] sm:text-xs text-neonAmber leading-relaxed">${d.tab}</pre>
+              <pre class="font-mono text-xs sm:text-xs text-neonAmber leading-relaxed">${d.tab}</pre>
             </div>
 
-            <div class="flex items-center gap-3 font-mono text-[11px] text-slate-400">
+            <div class="flex items-center gap-3 font-mono text-xs text-slate-400">
               <span>Start: ${d.startBpm} BPM</span>
               <div class="flex-1 h-1.5 bg-obsidian rounded-full overflow-hidden border border-panelBorder">
                 <div class="h-full bg-gradient-to-r from-neonCyan to-neonEmerald" style="width: ${pct}%"></div>
@@ -3848,7 +3857,7 @@ E|---------------------------------|`
                         <span class="font-mono text-xs font-bold text-white truncate">${t.label}</span>
                         <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCoverTier('${t.key}', this.checked)" class="w-3.5 h-3.5 accent-neonEmerald shrink-0" />
                       </label>
-                      <button onclick="loadDrillIntoDeck(${t.bpmVal}, 'animeChorus', '${song.title.replace(/'/g, "")} (${t.label})')" class="mt-1.5 font-mono text-[11px] font-bold text-neonCyan hover:underline text-left">
+                      <button onclick="loadDrillIntoDeck(${t.bpmVal}, 'animeChorus', '${song.title.replace(/'/g, "")} (${t.label})')" class="mt-1.5 font-mono text-xs font-bold text-neonCyan hover:underline text-left">
                         <i class="fa-solid fa-play mr-1 text-xs"></i>${t.bpmVal} BPM
                       </button>
                     </div>
@@ -3857,7 +3866,7 @@ E|---------------------------------|`
               </div>
 
               <div class="bg-obsidian border border-panelBorder rounded-xl p-3 overflow-x-auto tab-scroll">
-                <pre class="font-mono text-[11px] text-neonAmber leading-relaxed">${song.riffTab}</pre>
+                <pre class="font-mono text-xs text-neonAmber leading-relaxed">${song.riffTab}</pre>
               </div>
             </div>
 
@@ -5227,7 +5236,7 @@ Transcribe the whole song if you know it. Otherwise transcribe the signature sec
       }
       const parsed = extractJsonFromText(raw);
       if (parsed.error) {
-        if (out) out.innerHTML = `<div class="rounded-xl border border-rose-500/50 bg-rose-950/30 p-2.5 font-mono text-[11px] text-rose-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${escapeHtml(parsed.error)}</div>`;
+        if (out) out.innerHTML = `<div class="rounded-xl border border-rose-500/50 bg-rose-950/30 p-2.5 font-mono text-xs text-rose-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${escapeHtml(parsed.error)}</div>`;
         setImportButtonsEnabled(false, 0);
         return;
       }
@@ -5248,7 +5257,7 @@ Transcribe the whole song if you know it. Otherwise transcribe the signature sec
       const cards = preview.results.map(r => {
         if (!r.song) {
           return `<div class="rounded-xl border border-rose-500/50 bg-rose-950/30 p-2.5 space-y-1">
-            <div class="font-mono text-[11px] font-black text-rose-300"><i class="fa-solid fa-circle-xmark mr-1"></i>Cannot import</div>
+            <div class="font-mono text-xs font-black text-rose-300"><i class="fa-solid fa-circle-xmark mr-1"></i>Cannot import</div>
             ${r.errors.map(e => `<div class="font-mono text-xs text-rose-200">â€¢ ${escapeHtml(e)}</div>`).join('')}
           </div>`;
         }
@@ -5604,13 +5613,13 @@ Transcribe the whole song if you know it. Otherwise transcribe the signature sec
       const musicBtn = document.getElementById('labAudioModeBtn-music');
       const ytDock = document.getElementById('ytMusicSyncDock');
       if (cfg.audioMode === 'music') {
-        if (musicBtn) musicBtn.className = "px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase bg-neonMagenta text-white flex items-center gap-1 transition shadow";
-        if (midiBtn) midiBtn.className = "px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition";
+        if (musicBtn) musicBtn.className = "px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase bg-neonMagenta text-white flex items-center gap-1 transition shadow";
+        if (midiBtn) midiBtn.className = "px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition";
         if (ytDock) ytDock.classList.remove('hidden');
         cueActiveSongYoutubeVideo();
       } else {
-        if (midiBtn) midiBtn.className = "px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase bg-neonCyan text-obsidian flex items-center gap-1 transition shadow";
-        if (musicBtn) musicBtn.className = "px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition";
+        if (midiBtn) midiBtn.className = "px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase bg-neonCyan text-obsidian flex items-center gap-1 transition shadow";
+        if (musicBtn) musicBtn.className = "px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition";
         if (ytDock) ytDock.classList.add('hidden');
       }
 
@@ -5639,12 +5648,12 @@ Transcribe the whole song if you know it. Otherwise transcribe the signature sec
       const pBtn = document.getElementById('labModeBtn-practice');
       const lifeTitle = document.getElementById('labLifespanTitle');
       if (cfg.playMode === 'practice') {
-        if (pBtn) pBtn.className = "px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase bg-neonCyan text-obsidian flex items-center gap-1 transition";
-        if (gBtn) gBtn.className = "px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition";
+        if (pBtn) pBtn.className = "px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase bg-neonCyan text-obsidian flex items-center gap-1 transition";
+        if (gBtn) gBtn.className = "px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition";
         if (lifeTitle) lifeTitle.textContent = "ðŸ›¡ï¸ PRACTICE (IMMORTAL HP)";
       } else {
-        if (gBtn) gBtn.className = "px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase bg-neonMagenta text-white flex items-center gap-1 transition";
-        if (pBtn) pBtn.className = "px-2.5 py-1 rounded-md font-mono text-[11px] font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition";
+        if (gBtn) gBtn.className = "px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase bg-neonMagenta text-white flex items-center gap-1 transition";
+        if (pBtn) pBtn.className = "px-2.5 py-1 rounded-md font-mono text-xs font-extrabold uppercase text-slate-400 hover:text-white flex items-center gap-1 transition";
         if (lifeTitle) lifeTitle.textContent = "ðŸ•¹ï¸ OSU! LIFESPAN";
       }
 
@@ -5875,7 +5884,7 @@ Transcribe the whole song if you know it. Otherwise transcribe the signature sec
           try { labMicSource.disconnect(); } catch (e) {}
           labMicSource = null;
         }
-        if (btn) btn.className = "px-2.5 py-1.5 rounded-lg bg-neonEmerald hover:bg-emerald-400 text-obsidian font-mono text-[11px] font-black uppercase flex items-center gap-1 shadow-sm active:scale-95 transition";
+        if (btn) btn.className = "px-2.5 py-1.5 rounded-lg bg-neonEmerald hover:bg-emerald-400 text-obsidian font-mono text-xs font-black uppercase flex items-center gap-1 shadow-sm active:scale-95 transition";
         if (txt) txt.textContent = "Enable Guitar In";
         if (hint) hint.textContent = "Mic/Aux: Standby";
         showToast("ðŸ”‡ Guitar Input Disconnected.", "amber");
@@ -5901,7 +5910,7 @@ Transcribe the whole song if you know it. Otherwise transcribe the signature sec
         labMicSource.connect(labMicAnalyser);
         labMicEnabled = true;
 
-        if (btn) btn.className = "px-2.5 py-1.5 rounded-lg bg-neonCyan text-obsidian font-mono text-[11px] font-black uppercase flex items-center gap-1 shadow-md shadow-neonCyan/30 active:scale-95 transition";
+        if (btn) btn.className = "px-2.5 py-1.5 rounded-lg bg-neonCyan text-obsidian font-mono text-xs font-black uppercase flex items-center gap-1 shadow-md shadow-neonCyan/30 active:scale-95 transition";
         if (txt) txt.textContent = "Guitar LIVE";
         if (hint) hint.textContent = isAux ? "PC Aux-In Active (0ms Mon)" : "Amp + Mic Active";
         showToast("ðŸŽ¸ Live Guitar Input Active! Pluck any string to test pitch.", "emerald");
